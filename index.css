@@ -498,6 +498,16 @@ a[href^="mailto:"]:hover {
   color: rgb(var(--c-fg));
 }
 
+/* Mobile project row: the active dot fills while its card is shown (useAutoSwipe) */
+@keyframes dot-fyll {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.dot-fyll {
+  transform-origin: left center;
+  animation: dot-fyll var(--fyll-tid, 2600ms) linear forwards;
+}
+
 /* Respect reduced-motion: show every micro-scene in its finished state */
 @media (prefers-reduced-motion: reduce) {
   html {

@@ -52,7 +52,8 @@ root/
 │   ├── About.tsx               # About section with carousel/grid
 │   ├── TaekwondoCarousel.tsx   # Embla carousel for mobile
 │   ├── Portfolio.tsx           # 95 Garage case study + project grid
-│   ├── CaseStudy.tsx           # 95 Garage case with verified results
+│   ├── CaseStudy.tsx           # Data-driven large case (95 Garage, Carlström Fitness)
+│   ├── PhoneFrame.tsx          # Phone shell for mobile screenshots
 │   ├── ProjectCard.tsx         # Individual project cards
 │   ├── BrowserFrame.tsx        # Browser-window frame for site screenshots
 │   ├── Services.tsx            # Service bento cards with animated micro-scenes
@@ -60,6 +61,7 @@ root/
 │   ├── SectionHeading.tsx      # Shared h2 + lead
 │   ├── Reveal.tsx              # Shared scroll reveal (Framer Motion)
 │   ├── useSceneInView.ts       # Starts CSS micro-scenes when visible
+│   ├── useAutoSwipe.ts         # Auto-advance for the mobile project swipe row
 │   ├── Contact.tsx             # Contact form with validation
 │   └── Footer.tsx              # Footer with social links
 ├── public/
@@ -240,9 +242,12 @@ guld: '#D4A853',          // medal gold — athletic merits, "live" states
 
 ### Portfolio ([components/Portfolio.tsx](components/Portfolio.tsx))
 **Features:**
-- `CaseStudy` for 95 Garage first (screenshot in `BrowserFrame`, handshake photo, results 5,0 / 250+ / 48 h — verified proof points, don't invent more), then a 2-col grid of `ProjectCard`s: Mindsport → Josco. Delita was removed (client switched providers).
-- Screenshots are crops of the old laptop mockups: `public/compressed 2/{95garage,mindsport,josco}-skarm.jpg` (1290×712)
-- Static data hardcoded in the component: `projects` (`Project[]`)
+- Two large `CaseStudy` blocks from the `cases` array (`CaseStudyData[]`), then `ProjectCard`s Mindsport → Josco: a horizontal scroll-snap swipe row on mobile (<md, 85% width cards with a peek of the next), a 2-col grid on md+. The row auto-advances via `useAutoSwipe`: the active dot fills (`.dot-fyll`, 2.6 s) and its `onAnimationEnd` scrolls to the next card. Plays only while on screen, pauses on touch/wheel/focus and resumes after 10 s, never plays with prefers-reduced-motion (the global rule would make the fill end instantly and loop). Delita was removed (client switched providers).
+  1. **95 Garage** — screenshot + handshake photo, results 5,0 / 250+ / 48 h (verified proof points, don't invent more).
+  2. **Carlström Fitness** (baratraning.se, launched 2026-12-04) — `reversed` layout, desktop screenshot + mobile screenshot in `PhoneFrame`. No results yet; the proof slot shows Oscar's own `note` until Patrik's quote arrives — then swap `note` for `quote: { text, name, role }`.
+- Proof slot priority in `CaseStudy`: `results` → `quote` → `note`. Accent media hangs off the right edge (never covers the screenshot's headline).
+- Screenshots: `public/compressed 2/{95garage,mindsport,josco,carlstrom}-skarm.jpg` (1290×712), `carlstrom-mobil.jpg` (540 wide, iPhone 390×844 viewport)
+- Static data hardcoded in the component: `cases` (`CaseStudyData[]`) and `projects` (`Project[]`)
 
 **Data Location:** `projects` array defined in component file.
 
@@ -251,7 +256,7 @@ guld: '#D4A853',          // medal gold — athletic merits, "live" states
 - `.kort-interaktiv` card link: hairline + floating shadow + arrow on hover (CSS, only under `@media (hover:hover)`)
 - Screenshot in `BrowserFrame` (URL derived from `project.link`), lazy loaded
 
-**Animation:** `<Reveal>` with `index * 0.08`s stagger.
+**Animation:** no own reveal — `Portfolio` wraps the whole row in one `<Reveal>` (a per-card reveal would leave the off-screen card in the mobile swipe row invisible).
 
 ### Services ([components/Services.tsx](components/Services.tsx))
 **Features:**

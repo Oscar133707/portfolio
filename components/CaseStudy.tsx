@@ -2,67 +2,84 @@ import React from 'react';
 import { ArrowUpRight, Check } from 'lucide-react';
 import Reveal from './Reveal';
 import BrowserFrame from './BrowserFrame';
+import PhoneFrame from './PhoneFrame';
+import { CaseStudyData } from '../types';
 
-interface CaseResult {
-  value: string;
-  label: string;
+interface CaseStudyProps {
+  data: CaseStudyData;
 }
 
-// Verified proof points for 95 Garage — do not add numbers that aren't confirmed by Oscar
-const results: CaseResult[] = [
-  { value: '5,0', label: 'i snittbetyg från kunderna' },
-  { value: '250+', label: 'nöjda kunder' },
-  { value: '48 h', label: 'till första förfrågan efter lansering' },
-];
+// Large case block: screenshot + accent media on one side, story + proof on the other.
+// `reversed` mirrors the layout on lg so stacked cases don't look identical.
+const CaseStudy: React.FC<CaseStudyProps> = ({ data }) => {
+  const { title, subtitle, description, link, screenshot, screenshotAlt, accent, results, quote, note, delivered, reversed } = data;
+  const host = new URL(link).hostname.replace(/^www\./, '');
 
-const delivered = ['Bokningsformulär', 'Galleri med före & efter', 'Egna sidor per tjänst', 'Recensioner & FAQ'];
+  // Accent always hangs off the card's outer (right) edge so it never covers the
+  // site's headline or crowds the text column; tilt flips for the mirrored case
+  const accentPosition = `-right-3 lg:-right-6 ${reversed ? '-rotate-[3deg]' : 'rotate-[3deg]'}`;
 
-const CaseStudy: React.FC = () => {
   return (
     <Reveal>
       <article className="kort p-3 sm:p-4 lg:p-5">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
 
-          {/* Screenshot + handshake photo */}
-          <div className="relative lg:col-span-7">
-            <BrowserFrame
-              url="95garage.se"
-              src="/compressed 2/95garage-skarm.jpg"
-              alt="Startsidan på 95garage.se, premium bilrekond i Ljungby"
-            />
-            <figure className="hidden sm:block absolute -bottom-6 -right-3 lg:-right-6 w-32 lg:w-36 rotate-[3deg] rounded-2xl border border-linje bg-yta p-1.5 shadow-svavande">
-              <img
-                src="/compressed 2/95garage-handslag.jpg"
-                alt="Handslag med 95 Garage"
-                className="aspect-[3/4] w-full rounded-xl object-cover"
-                loading="lazy"
+          {/* Screenshot + accent media (always first on mobile) */}
+          <div className={`relative lg:col-span-7 ${reversed ? 'lg:order-2' : ''}`}>
+            <BrowserFrame url={host} src={screenshot} alt={screenshotAlt} />
+            {accent.kind === 'photo' ? (
+              <figure className={`hidden sm:block absolute -bottom-6 ${accentPosition} w-32 lg:w-36 rounded-2xl border border-linje bg-yta p-1.5 shadow-svavande`}>
+                <img
+                  src={accent.src}
+                  alt={accent.alt}
+                  className="aspect-[3/4] w-full rounded-xl object-cover"
+                  loading="lazy"
+                />
+              </figure>
+            ) : (
+              <PhoneFrame
+                src={accent.src}
+                alt={accent.alt}
+                className={`hidden sm:block absolute -bottom-6 ${accentPosition} w-28 lg:w-36`}
               />
-            </figure>
+            )}
           </div>
 
-          {/* Story + results */}
-          <div className="lg:col-span-5 px-3 pb-4 sm:px-4 lg:px-0 lg:pr-4 lg:py-4">
-            <h3 className="font-display text-3xl md:text-4xl font-medium text-fg">95 Garage</h3>
-            <p className="mt-1 text-sm font-medium text-guld">Bilrekond &amp; detailing i Ljungby</p>
-            <p className="mt-5 text-[15px] md:text-base text-dump leading-[1.7]">
-              En webbplats byggd för att göra besökare till bokningar: den lyfter fram kundernas
-              omdömen och gör det enkelt att boka. De första förfrågningarna via sajten kom inom
-              två dygn efter lansering.
-            </p>
+          {/* Story + proof */}
+          <div className={`lg:col-span-5 px-3 pb-4 sm:px-4 lg:py-4 ${reversed ? 'lg:order-1 lg:pl-4 lg:pr-0' : 'lg:px-0 lg:pr-4'}`}>
+            <h3 className="font-display text-3xl md:text-4xl font-medium text-fg">{title}</h3>
+            <p className="mt-1 text-sm font-medium text-guld">{subtitle}</p>
+            <p className="mt-5 text-[15px] md:text-base text-dump leading-[1.7]">{description}</p>
 
-            <dl className="mt-7 grid grid-cols-3 gap-2">
-              {results.map((r) => (
-                <div key={r.value} className="rounded-2xl border border-linje bg-bas/50 px-3 py-4">
-                  <dt className="sr-only">{r.label}</dt>
-                  <dd>
-                    <span className="block font-display text-2xl md:text-[1.75rem] font-medium text-fg tabular-nums leading-none">
-                      {r.value}
-                    </span>
-                    <span className="mt-2 block text-xs text-dump-svag leading-snug">{r.label}</span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            {results && results.length > 0 ? (
+              <dl className="mt-7 grid grid-cols-3 gap-2">
+                {results.map((r) => (
+                  <div key={r.value} className="rounded-2xl border border-linje bg-bas/50 px-3 py-4">
+                    <dt className="sr-only">{r.label}</dt>
+                    <dd>
+                      <span className="block font-display text-2xl md:text-[1.75rem] font-medium text-fg tabular-nums leading-none">
+                        {r.value}
+                      </span>
+                      <span className="mt-2 block text-xs text-dump-svag leading-snug">{r.label}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            ) : quote ? (
+              <figure className="mt-7 rounded-2xl border border-linje bg-bas/50 px-5 py-4">
+                <blockquote className="text-[15px] md:text-base text-fg leading-[1.7]">
+                  ”{quote.text}”
+                </blockquote>
+                <figcaption className="mt-3 text-sm text-dump-svag">
+                  <span className="font-medium text-fg">{quote.name}</span>
+                  {quote.role && <>, {quote.role}</>}
+                </figcaption>
+              </figure>
+            ) : note ? (
+              <p className="mt-7 rounded-2xl border border-linje border-l-2 border-l-guld bg-bas/50 px-5 py-4 text-[15px] md:text-base text-fg/90 leading-[1.7]">
+                {note}
+              </p>
+            ) : null}
 
             <ul className="mt-6 flex flex-wrap gap-2">
               {delivered.map((item) => (
@@ -74,12 +91,12 @@ const CaseStudy: React.FC = () => {
             </ul>
 
             <a
-              href="https://95garage.se"
+              href={link}
               target="_blank"
               rel="noopener noreferrer"
               className="knapp knapp-primar mt-8 w-full sm:w-auto"
             >
-              Besök 95garage.se
+              Besök {host}
               <ArrowUpRight className="h-[18px] w-[18px]" />
             </a>
           </div>
