@@ -172,7 +172,7 @@ const TaekwondoCarousel: React.FC<TaekwondoCarouselProps> = ({ images }) => {
                 {/* Image Label */}
                 {image.label && (
                   <div className="absolute bottom-0 left-0 p-4">
-                    <span className="inline-block rounded-full border border-white/10 bg-bas/60 backdrop-blur-md text-fg font-medium text-sm px-3 py-1.5">
+                    <span className="inline-block rounded-full border border-white/70 bg-yta/85 backdrop-blur-md text-fg font-medium text-sm px-3 py-1.5">
                       {image.label}
                     </span>
                   </div>

@@ -59,7 +59,7 @@ const About: React.FC = () => {
 
           {/* Text content */}
           <div className="flex flex-col justify-center min-w-0">
-            <Reveal as="h2" className="font-display font-medium text-[2.5rem] leading-[1.05] md:text-6xl text-fg mb-6">
+            <Reveal as="h2" className="font-display font-extrabold text-[2.5rem] leading-[1.05] md:text-6xl text-fg mb-6">
               Om mig
             </Reveal>
 
@@ -84,7 +84,7 @@ const About: React.FC = () => {
                     <Trophy size={20} />
                   </span>
                   <div>
-                    <h3 className="font-display text-lg md:text-xl font-medium text-fg mb-2">
+                    <h3 className="font-display text-lg md:text-xl font-bold text-fg mb-2">
                       Varje projekt finansierar min Taekwon-do-karriär
                     </h3>
                     <p className="text-dump leading-[1.7]">
@@ -121,8 +121,8 @@ const CollageImage: React.FC<CollageImageProps> = ({ src, alt, label, className 
       className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-mjuk group-hover:scale-[1.04] ${imgClassName}`}
       loading="lazy"
     />
-    <div className="absolute inset-0 bg-gradient-to-t from-bas/80 via-bas/10 to-transparent" />
-    <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-bas/60 px-3 py-1.5 text-xs font-medium text-fg backdrop-blur-md">
+    <div className="absolute inset-0 bg-gradient-to-t from-fg/35 via-fg/5 to-transparent" />
+    <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full border border-white/70 bg-yta/85 px-3 py-1.5 text-xs font-medium text-fg backdrop-blur-md">
       <span className={`h-1.5 w-1.5 rounded-full ${gold ? 'bg-guld' : 'bg-accent-ljus'}`} />
       {label}
     </span>

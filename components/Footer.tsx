@@ -12,7 +12,7 @@ const Footer: React.FC = () => {
               <div className="p-2 rounded-xl bg-accent text-white">
                 <Code2 size={20} strokeWidth={2.25} />
               </div>
-              <span className="font-display font-medium text-lg text-fg">Oscar Johansson</span>
+              <span className="font-display font-bold text-lg text-fg">Oscar Johansson</span>
             </div>
             <p className="text-sm text-dump-svag max-w-xs mx-auto md:mx-0 leading-relaxed">
               Elitidrottare, webbutvecklare &amp; AI-specialist. Bygger digitala lösningar med disciplin och precision.

@@ -15,7 +15,7 @@ const WebScene: React.FC = () => {
     <div
       ref={ref}
       aria-hidden="true"
-      className={`relative h-[252px] overflow-hidden rounded-2xl border border-linje bg-bas-djup ${visible ? 'is-visible' : ''}`}
+      className={`relative h-[252px] overflow-hidden rounded-2xl border border-linje bg-bas ${visible ? 'is-visible' : ''}`}
     >
       <div className="fonster-list">
         <span className="fonster-prick" />
@@ -56,7 +56,7 @@ const WebScene: React.FC = () => {
 
         {/* "Published" toast — outer span positions, inner span animates (keeps transforms apart) */}
         <span className="absolute bottom-3 left-1/2 -translate-x-1/2">
-          <span className="bygg-live inline-flex items-center gap-1.5 rounded-full border border-guld/30 bg-bas/90 px-3 py-1.5 text-[11px] font-semibold text-guld shadow-svavande backdrop-blur">
+          <span className="bygg-live inline-flex items-center gap-1.5 rounded-full border border-guld/30 bg-yta-hog/95 px-3 py-1.5 text-[11px] font-semibold text-guld shadow-svavande backdrop-blur">
             <span className="h-1.5 w-1.5 rounded-full bg-guld" />
             Publicerad
           </span>
@@ -78,7 +78,7 @@ const FlowNode: React.FC<FlowNodeProps> = ({ icon: Icon, label, center }) => (
   <div className="flex flex-col items-center gap-2">
     <span
       className={`relative flex h-12 w-12 items-center justify-center rounded-2xl ${
-        center ? 'bg-accent text-white shadow-[0_0_32px_-6px_rgb(61_91_240/0.9)]' : 'border border-linje bg-yta-hog text-dump'
+        center ? 'bg-accent text-white shadow-[0_0_28px_-6px_rgb(39_96_241/0.6)]' : 'border border-linje bg-yta-hog text-dump'
       }`}
     >
       {center && (
@@ -101,7 +101,7 @@ const AiScene: React.FC = () => {
     <div
       ref={ref}
       aria-hidden="true"
-      className={`relative h-[252px] overflow-hidden rounded-2xl border border-linje bg-bas-djup px-5 py-6 ${visible ? 'is-visible' : ''}`}
+      className={`relative h-[252px] overflow-hidden rounded-2xl border border-linje bg-bas px-5 py-6 ${visible ? 'is-visible' : ''}`}
     >
       <div className="flex items-start gap-3">
         <FlowNode icon={Mail} label="Förfrågan" />
@@ -149,13 +149,13 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ index, title, description, fe
 
         <div className="flex flex-1 flex-col px-2 pb-2 pt-7 sm:px-4 sm:pb-3">
           <div className="flex items-center justify-between">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/15 text-accent-ljus">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/10 text-accent-ljus">
               <Icon size={22} />
             </span>
             <span className="text-sm text-dump-svag tabular-nums">{index}</span>
           </div>
 
-          <h3 className="mt-5 font-display text-3xl font-medium text-fg">{title}</h3>
+          <h3 className="mt-5 font-display text-3xl font-bold text-fg">{title}</h3>
           <p className="mt-3 text-base md:text-lg text-dump leading-[1.7]">{description}</p>
 
           <ul className="mt-6 mb-8 space-y-3">

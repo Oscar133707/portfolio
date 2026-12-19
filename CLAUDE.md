@@ -162,16 +162,17 @@ export default ComponentName;
 - **Delivery:** CDN-based (loaded in index.html, NO build-time compilation)
 - **Configuration:** Custom theme colors defined in HTML `<script>` tag
 
-**Design system (dark theme, Oct 2026 redesign):** tokens live as RGB channel triplets in `:root` in `index.css` and are mapped in the Tailwind CDN config in `index.html` (so `bg-accent/15` etc. works). Method benchmarked against danwikstudio.se — see [docs/design-reference-danwikstudio.md](docs/design-reference-danwikstudio.md) (a Ljungby competitor: borrow techniques, never their look).
+**Design system (light theme, Dec 2026 restyle of the Oct 2026 redesign):** tokens live as RGB channel triplets in `:root` in `index.css` and are mapped in the Tailwind CDN config in `index.html` (so `bg-accent/15` etc. works). Colours and type were taken from Oscar's LinkedIn mockup ("Fakturor som inte glöms bort", Dec 2026): warm studio-grey base, white cards, navy ink, bright blue accent. Only colours/fonts changed in the restyle — layout and all animations are unchanged. Method benchmarked against danwikstudio.se — see [docs/design-reference-danwikstudio.md](docs/design-reference-danwikstudio.md) (a Ljungby competitor: borrow techniques, never their look).
 ```javascript
-bas: '#0B0D12', 'bas-djup': '#07080C',   // page / deepest panels
-yta: '#12151C', 'yta-hog': '#191D26',    // card surfaces
-fg: '#F2F1EC', dump: '#A8ADB8', 'dump-svag': '#7C828F', linje: '#262B38',
-accent: '#3D5BF0',        // cobalt — buttons/fills (white text passes AA)
-'accent-ljus': '#8EA2FF', // cobalt for text/icons on dark
-guld: '#D4A853',          // medal gold — athletic merits, "live" states
+bas: '#F1F0EC', 'bas-djup': '#E7E6E0',   // page / deeper panels (contact, footer)
+yta: '#FCFCFB', 'yta-hog': '#FFFFFF',    // card surfaces
+fg: '#0B1A2E', dump: '#4A5263', 'dump-svag': '#5E6573', linje: '#DEDDD7',
+accent: '#2760F1',        // bright blue — buttons/fills (white text passes AA)
+'accent-ljus': '#1F56E0', // deeper blue for text/icons on the light base (name kept from the dark theme)
+guld: '#8F620C',          // medal gold, deepened for contrast on light — athletic merits, "live" states
 ```
-- **Fonts:** Bricolage Grotesque (`font-display`, all h1–h4) + Inter (body). No mono font.
+- **Fonts:** Inter only, with optical sizing (`opsz 14..32`). Headings (`font-display`, h1–h4) are heavy and tightly tracked: h1/h2 `font-extrabold`, h3 `font-bold`; letter-spacing −0.04em (h1/h2), −0.025em (h3). No mono font.
+- **Photo overlays on light:** gradients over photos use navy (`from-fg/…`), not `from-bas`, and label chips are white glass (`bg-yta/85 border-white/70`). The mobile/tablet hero (<lg) is the exception: the photo stays vivid under a navy scrim (linear + radial `fg` layers, never a white wash, which made the photos look low-quality), with a rounded bottom edge against the light page. Text there is white (`text-white lg:text-fg`), the accent word keeps the same blue `.text-glans` as desktop (Oscar preferred it over a lighter mobile variant), the secondary button is `max-lg:bg-white`, and the navbar logo/links are white until scrolled.
 - **Easings:** `ease-mjuk` (reveals), `ease-fjader` (hover lift/arrows), `ease-panel` (drawer). Shadows: `shadow-upphojd`, `shadow-svavande`.
 - **CSS building blocks (index.css):** `.yta-textur` (+ `.yta-spegel`) textured section surface, `.yta-rutnat` hero grid, `.skiljelinje` section hairline, `.kort` / `.kort-interaktiv` / `.kort-guld` cards, `.kort-pil` arrow button, `.knapp` + `.knapp-primar` / `.knapp-sekundar` buttons, `.fonster` browser frame, `.text-glans` headline sheen, and the micro-scene keyframes (`bygg-*`, `flode-*`, `puls-ring`, `logg-rad`, `tl-*`).
 - **Motion helpers:** `components/Reveal.tsx` (the one scroll reveal used everywhere) and `components/useSceneInView.ts` (adds `is-visible` so CSS micro-scenes only loop once on screen). Don't put Framer transforms and `.kort-interaktiv` on the same element — wrap the card in `<Reveal>` instead.
@@ -273,7 +274,7 @@ guld: '#D4A853',          // medal gold — athletic merits, "live" states
 - Email pattern validation
 - Loading state during submission
 - Success message with 5-second auto-hide
-- Dark `bas-djup` section, form inside a `.kort`
+- Deeper `bas-djup` section, form inside a white `.kort`
 
 **Validation Rules:**
 - Name: Required

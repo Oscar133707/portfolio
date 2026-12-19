@@ -44,13 +44,13 @@ const Process: React.FC = () => {
                   </span>
                 )}
 
-                <span className="relative flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full border border-linje bg-yta-hog font-display text-[15px] font-medium text-fg tabular-nums">
+                <span className="relative flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full border border-linje bg-yta-hog font-display text-[15px] font-semibold text-fg tabular-nums">
                   <span className="tl-glod" style={style} aria-hidden="true" />
                   {i + 1}
                 </span>
 
                 <div className="kort flex-1 p-5 md:p-6">
-                  <h3 className="font-display text-xl md:text-2xl font-medium text-fg">{step.title}</h3>
+                  <h3 className="font-display text-xl md:text-2xl font-bold text-fg">{step.title}</h3>
                   <p className="mt-2 text-[15px] text-dump leading-[1.7]">{step.text}</p>
                 </div>
               </li>

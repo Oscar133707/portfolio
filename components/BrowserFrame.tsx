@@ -8,7 +8,7 @@ interface BrowserFrameProps {
   imgClassName?: string;
 }
 
-// Minimal browser window around a site screenshot (keeps screenshots on-brand on the dark base)
+// Minimal browser window around a site screenshot (keeps screenshots on-brand on the light base)
 const BrowserFrame: React.FC<BrowserFrameProps> = ({ url, src, alt, className = '', imgClassName = '' }) => {
   return (
     <div className={`fonster ${className}`}>

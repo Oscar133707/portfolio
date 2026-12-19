@@ -27,7 +27,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
       />
       <div className="flex flex-1 items-start justify-between gap-4 px-3 pb-3 pt-6">
         <div>
-          <h3 className="font-display text-2xl font-medium text-fg">{project.title}</h3>
+          <h3 className="font-display text-2xl font-bold text-fg">{project.title}</h3>
           <p className="mt-2 text-[15px] text-dump leading-[1.7]">{project.description}</p>
         </div>
         <span className="kort-pil" aria-hidden="true">

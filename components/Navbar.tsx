@@ -159,10 +159,11 @@ const Navbar: React.FC = () => {
             onClick={(e) => handleNavClick(e, '#hero')}
             className="flex items-center space-x-2.5 group"
           >
-            <div className="p-2 rounded-xl bg-accent text-white shadow-[0_6px_20px_-6px_rgb(61_91_240/0.9)] transition-transform duration-500 ease-fjader group-hover:scale-110 group-hover:rotate-3">
+            <div className="p-2 rounded-xl bg-accent text-white shadow-[0_6px_18px_-6px_rgb(39_96_241/0.6)] transition-transform duration-500 ease-fjader group-hover:scale-110 group-hover:rotate-3">
               <Code2 size={22} strokeWidth={2.25} />
             </div>
-            <span className="font-display font-medium text-lg tracking-tight text-fg">
+            {/* White while the nav floats over the mobile hero photo, navy once the light glass bar appears */}
+            <span className={`font-display font-bold text-lg tracking-tight transition-colors duration-300 ${isScrolled ? 'text-fg' : 'text-white lg:text-fg'}`}>
               Oscar Johansson
             </span>
           </a>
@@ -177,7 +178,9 @@ const Navbar: React.FC = () => {
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
                   className={`text-[15px] font-medium transition-colors relative group ${
-                    isActive ? 'text-fg' : 'text-dump hover:text-fg'
+                    isScrolled
+                      ? isActive ? 'text-fg' : 'text-dump hover:text-fg'
+                      : isActive ? 'text-white lg:text-fg' : 'text-white/80 hover:text-white lg:text-dump lg:hover:text-fg'
                   }`}
                 >
                   {link.name}
@@ -203,7 +206,7 @@ const Navbar: React.FC = () => {
             <button
               ref={burgerRef}
               onClick={toggleMenu}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-bas/40 text-fg backdrop-blur-md transition-colors focus:outline-none"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-linje bg-yta/90 text-fg backdrop-blur-md transition-colors focus:outline-none"
               aria-label={isOpen ? 'Stäng meny' : 'Öppna meny'}
               aria-expanded={isOpen}
             >
@@ -219,7 +222,7 @@ const Navbar: React.FC = () => {
           <>
             {/* Scrim */}
             <div
-              className={`md:hidden fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm transition-opacity duration-300 ${
+              className={`md:hidden fixed inset-0 z-[60] bg-fg/30 backdrop-blur-sm transition-opacity duration-300 ${
                 isOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
               }`}
               onClick={() => setIsOpen(false)}
@@ -240,7 +243,7 @@ const Navbar: React.FC = () => {
             >
               {/* Header */}
               <div className="flex items-center justify-between border-b border-linje px-5 py-5">
-                <span className="font-display text-sm font-medium uppercase tracking-[0.2em] text-dump">
+                <span className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-dump">
                   Meny
                 </span>
                 <button
@@ -263,8 +266,8 @@ const Navbar: React.FC = () => {
                       key={link.name}
                       href={link.href}
                       onClick={(e) => handleNavClick(e, link.href)}
-                      className={`flex items-center gap-3 rounded-xl px-4 py-3 font-display text-base font-medium transition-colors duration-200 ${
-                        isActive ? 'bg-accent/15 text-accent-ljus' : 'text-fg active:bg-white/5'
+                      className={`flex items-center gap-3 rounded-xl px-4 py-3 font-display text-base font-semibold transition-colors duration-200 ${
+                        isActive ? 'bg-accent/10 text-accent-ljus' : 'text-fg active:bg-fg/5'
                       }`}
                     >
                       <Icon size={20} className="flex-shrink-0" />

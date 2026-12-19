@@ -80,7 +80,7 @@ const Contact: React.FC = () => {
 
           {/* Text content */}
           <Reveal>
-            <h2 className="font-display font-medium text-[2.5rem] leading-[1.05] md:text-6xl mb-6 text-fg">
+            <h2 className="font-display font-extrabold text-[2.5rem] leading-[1.05] md:text-6xl mb-6 text-fg">
               Redo att starta ditt nästa projekt?
             </h2>
             <p className="text-dump text-lg mb-10 leading-[1.7] max-w-md">
@@ -101,7 +101,7 @@ const Contact: React.FC = () => {
             </div>
 
             <div>
-              <h3 className="font-display font-medium text-xl mb-4 text-fg">Varför anlita mig?</h3>
+              <h3 className="font-display font-bold text-xl mb-4 text-fg">Varför anlita mig?</h3>
               <ul className="space-y-3">
                 {whyMe.map((item) => (
                   <li key={item} className="flex items-center gap-3 text-dump">
@@ -118,7 +118,7 @@ const Contact: React.FC = () => {
           {/* Contact form */}
           <Reveal delay={0.1}>
             <div className="kort p-6 sm:p-8 md:p-9">
-              <h3 className="font-display text-2xl md:text-3xl font-medium text-fg mb-6">Skicka en förfrågan</h3>
+              <h3 className="font-display text-2xl md:text-3xl font-bold text-fg mb-6">Skicka en förfrågan</h3>
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
 
                 <div>
@@ -129,7 +129,7 @@ const Contact: React.FC = () => {
                     placeholder="Ditt namn"
                     aria-invalid={errors.name ? "true" : "false"}
                   />
-                  {errors.name && <p className="text-red-400 text-sm mt-1.5">{errors.name.message}</p>}
+                  {errors.name && <p className="text-red-600 text-sm mt-1.5">{errors.name.message}</p>}
                 </div>
 
                 <div>
@@ -144,7 +144,7 @@ const Contact: React.FC = () => {
                     placeholder="din@email.com"
                     aria-invalid={errors.email ? "true" : "false"}
                   />
-                  {errors.email && <p className="text-red-400 text-sm mt-1.5">{errors.email.message}</p>}
+                  {errors.email && <p className="text-red-600 text-sm mt-1.5">{errors.email.message}</p>}
                 </div>
 
                 <div>
@@ -191,7 +191,7 @@ const Contact: React.FC = () => {
                     className="w-full min-h-[130px] px-4 py-3 rounded-xl bg-bas border border-linje text-fg placeholder:text-dump-svag focus:border-accent focus:ring-2 focus:ring-accent/30 outline-none transition-colors duration-200 resize-none"
                     placeholder="Berätta kort om ditt projekt..."
                   />
-                  {errors.message && <p className="text-red-400 text-sm mt-1.5">{errors.message.message}</p>}
+                  {errors.message && <p className="text-red-600 text-sm mt-1.5">{errors.message.message}</p>}
                 </div>
 
                 {/* Error Message */}
@@ -199,9 +199,9 @@ const Contact: React.FC = () => {
                   <motion.div
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="p-4 bg-red-500/10 border border-red-400/30 rounded-xl"
+                    className="p-4 bg-red-50 border border-red-200 rounded-xl"
                   >
-                    <p className="text-red-200 text-sm font-medium">
+                    <p className="text-red-700 text-sm font-medium">
                       Något gick fel. Försök igen eller kontakta mig direkt på{' '}
                       <a href="mailto:kontakt@oscarjohansson.eu" className="underline">kontakt@oscarjohansson.eu</a>
                     </p>
@@ -213,10 +213,10 @@ const Contact: React.FC = () => {
                   <motion.div
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="p-4 bg-emerald-500/10 border border-emerald-400/30 rounded-xl flex items-center gap-3"
+                    className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center gap-3"
                   >
-                    <CheckCircle className="text-emerald-400 flex-shrink-0" size={20} />
-                    <p className="text-emerald-100 text-sm font-medium">
+                    <CheckCircle className="text-emerald-600 flex-shrink-0" size={20} />
+                    <p className="text-emerald-800 text-sm font-medium">
                       Tack för ditt meddelande! Jag återkommer inom kort.
                     </p>
                   </motion.div>

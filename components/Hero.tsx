@@ -38,7 +38,8 @@ const Hero: React.FC = () => {
       className="yta-textur relative min-h-[var(--full-height,100svh)] flex items-center pt-28 pb-16 md:pt-28 md:pb-20 [overflow:clip] scroll-mt-20 w-full"
     >
       {/* Mobile / tablet: full-bleed crossfade background */}
-      <div className="lg:hidden absolute inset-0 z-0" aria-hidden="true">
+      {/* Rounded bottom edge: the vivid photo ends as a card against the light page instead of fading into it */}
+      <div className="lg:hidden absolute inset-0 z-0 overflow-hidden rounded-b-[2rem]" aria-hidden="true">
         <AnimatePresence initial={false}>
           <motion.div
             key={activeIndex}
@@ -57,8 +58,10 @@ const Hero: React.FC = () => {
             />
           </motion.div>
         </AnimatePresence>
-        {/* Darkens for legibility and melts into the page colour at the bottom */}
-        <div className="absolute inset-0 bg-gradient-to-b from-bas/70 via-bas/50 to-bas" />
+        {/* Navy scrim instead of a white wash: keeps the photo's colour and contrast intact.
+            Linear layer for the navbar (top) and buttons (bottom), radial layer behind the headline. */}
+        <div className="absolute inset-0 bg-gradient-to-b from-fg/45 via-fg/10 to-fg/60" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_95%_45%_at_50%_45%,rgb(var(--c-fg)/0.5),transparent)]" />
       </div>
 
       {/* Desktop: faint grid over the textured surface */}
@@ -69,7 +72,7 @@ const Hero: React.FC = () => {
 
           {/* Text column */}
           <div className="lg:col-span-7 text-center lg:text-left">
-            <h1 className="font-display font-medium text-[2.35rem] min-[420px]:text-[2.7rem] sm:text-6xl lg:text-[5.25rem] text-fg">
+            <h1 className="font-display font-extrabold text-[2.35rem] min-[420px]:text-[2.7rem] sm:text-6xl lg:text-[5.25rem] text-white lg:text-fg">
               {headlineLines.map((line, i) => (
                 <span key={i} className="block overflow-hidden pb-[0.08em]">
                   <motion.span
@@ -88,7 +91,7 @@ const Hero: React.FC = () => {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: EASE_MJUK, delay: 0.4 }}
-              className="mt-7 max-w-xl mx-auto lg:mx-0 text-lg sm:text-xl text-fg/80 lg:text-dump leading-[1.7]"
+              className="mt-7 max-w-xl mx-auto lg:mx-0 text-lg sm:text-xl text-white/90 lg:text-dump max-lg:[text-shadow:0_1px_14px_rgb(11_26_46/0.55)] leading-[1.7]"
             >
               Jag skapar moderna webbplatser och automatiserar affärsprocesser med AI.
               Låt mig ta din verksamhet till nästa nivå med smart teknik.
@@ -104,7 +107,7 @@ const Hero: React.FC = () => {
                 Se mina projekt
                 <ArrowRight className="h-[18px] w-[18px]" />
               </a>
-              <a href="#contact" className="knapp knapp-sekundar">
+              <a href="#contact" className="knapp knapp-sekundar max-lg:bg-white">
                 Boka ett samtal
               </a>
             </motion.div>
@@ -119,8 +122,10 @@ const Hero: React.FC = () => {
               transition={{ duration: 1, ease: EASE_MJUK, delay: 0.2 }}
               className="relative mx-auto max-w-md"
             >
-              {/* Cobalt glow behind the photo */}
-              <div className="absolute -inset-10 rounded-full bg-accent/25 blur-3xl" aria-hidden="true" />
+              {/* Blue glow behind the photo */}
+              {/* Radial fade instead of blur: reaches zero before the section's clip edge,
+                  so no visible cut-off line on the light base */}
+              <div className="absolute -inset-16 bg-[radial-gradient(closest-side,rgb(var(--c-accent)/0.16),transparent)]" aria-hidden="true" />
 
               <div className="relative rounded-[1.75rem] border border-linje bg-yta p-2 shadow-svavande">
                 <div className="relative overflow-hidden rounded-[1.3rem]">
@@ -131,7 +136,7 @@ const Hero: React.FC = () => {
                     loading="eager"
                     decoding="async"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-bas/50 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-fg/20 via-transparent to-transparent" />
                 </div>
               </div>
 
@@ -140,12 +145,12 @@ const Hero: React.FC = () => {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, ease: EASE_MJUK, delay: 0.75 }}
-                className="absolute -bottom-5 -left-6 flex items-center gap-3 rounded-2xl border border-white/10 bg-yta/80 backdrop-blur-xl px-4 py-3 shadow-svavande"
+                className="absolute -bottom-5 -left-6 flex items-center gap-3 rounded-2xl border border-white/70 bg-yta/85 backdrop-blur-xl px-4 py-3 shadow-svavande"
               >
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-guld/15 text-guld">
                   <Trophy size={18} />
                 </span>
-                <span className="font-display font-medium text-[15px] text-fg leading-tight">Svensk Mästare 2026</span>
+                <span className="font-display font-semibold text-[15px] text-fg leading-tight">Svensk Mästare 2026</span>
               </motion.div>
             </motion.div>
           </div>

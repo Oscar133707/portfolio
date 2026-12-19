@@ -47,7 +47,7 @@ const CaseStudy: React.FC<CaseStudyProps> = ({ data }) => {
 
           {/* Story + proof */}
           <div className={`lg:col-span-5 px-3 pb-4 sm:px-4 lg:py-4 ${reversed ? 'lg:order-1 lg:pl-4 lg:pr-0' : 'lg:px-0 lg:pr-4'}`}>
-            <h3 className="font-display text-3xl md:text-4xl font-medium text-fg">{title}</h3>
+            <h3 className="font-display text-3xl md:text-4xl font-bold text-fg">{title}</h3>
             <p className="mt-1 text-sm font-medium text-guld">{subtitle}</p>
             <p className="mt-5 text-[15px] md:text-base text-dump leading-[1.7]">{description}</p>
 
@@ -57,7 +57,7 @@ const CaseStudy: React.FC<CaseStudyProps> = ({ data }) => {
                   <div key={r.value} className="rounded-2xl border border-linje bg-bas/50 px-3 py-4">
                     <dt className="sr-only">{r.label}</dt>
                     <dd>
-                      <span className="block font-display text-2xl md:text-[1.75rem] font-medium text-fg tabular-nums leading-none">
+                      <span className="block font-display text-2xl md:text-[1.75rem] font-bold text-fg tabular-nums leading-none">
                         {r.value}
                       </span>
                       <span className="mt-2 block text-xs text-dump-svag leading-snug">{r.label}</span>
