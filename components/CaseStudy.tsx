@@ -78,7 +78,8 @@ const CaseStudy: React.FC<CaseStudyProps> = ({ data }) => {
                 </figcaption>
               </figure>
             ) : note ? (
-              <p className="mt-7 rounded-2xl border border-linje border-l-2 border-l-guld bg-bas/50 px-5 py-4 text-[15px] md:text-base text-fg/90 leading-[1.7]">
+              // Oscar's own note is hidden on phones to keep the case short there (shown from md up)
+              <p className="hidden md:block mt-7 rounded-2xl border border-linje border-l-2 border-l-guld bg-bas/50 px-5 py-4 text-[15px] md:text-base text-fg/90 leading-[1.7]">
                 {note}
               </p>
             ) : null}
