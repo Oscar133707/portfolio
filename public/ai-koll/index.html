@@ -62,7 +62,9 @@
   .opts.col{flex-direction:column}
   .opt{font:inherit;text-align:left;cursor:pointer;min-height:44px;padding:11px 16px;border-radius:14px;border:1px solid rgb(var(--c-linje));background:#fff;color:rgb(var(--c-fg));transition:border-color .2s var(--ease-mjuk),background-color .2s var(--ease-mjuk),box-shadow .2s var(--ease-mjuk)}
   .opt[aria-pressed=true]{border-color:rgb(var(--c-accent));background:rgb(var(--c-accent) / .07);box-shadow:inset 0 0 0 1px rgb(var(--c-accent))}
-  .opt .k{display:inline-block;width:20px;color:rgb(var(--c-dump-svag));font-size:13px;font-variant-numeric:tabular-nums}
+  /* Numbered options: keep wrapped lines aligned with the text, not under the number */
+  .opts.col .opt{display:flex;align-items:baseline}
+  .opt .k{flex:none;display:inline-block;width:20px;color:rgb(var(--c-dump-svag));font-size:13px;font-variant-numeric:tabular-nums}
   .opt[aria-pressed=true] .k{color:rgb(var(--c-accent-ljus))}
   label.lbl{display:block;font-weight:600;font-size:14px;color:rgb(var(--c-dump));margin:14px 0 6px}
   input[type=text],input[type=tel],input[type=email],textarea{width:100%;font:inherit;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid rgb(var(--c-linje));background:rgb(var(--c-bas));color:rgb(var(--c-fg));transition:border-color .2s var(--ease-mjuk),box-shadow .2s var(--ease-mjuk)}
