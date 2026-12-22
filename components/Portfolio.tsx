@@ -27,10 +27,6 @@ const getCases = (tr: Tr): CaseStudyData[] => [
       { value: '250+', label: tr('nöjda kunder', 'happy customers') },
       { value: '48 h', label: tr('till första förfrågan efter lansering', 'to the first enquiry after launch') },
     ],
-    delivered: tr(
-      ['Bokningsformulär', 'Galleri med före & efter', 'Egna sidor per tjänst', 'Recensioner & FAQ'],
-      ['Booking form', 'Before & after gallery', 'A page per service', 'Reviews & FAQ']
-    ),
   },
   {
     title: 'Carlström Fitness',
@@ -47,10 +43,6 @@ const getCases = (tr: Tr): CaseStudyData[] => [
     note: tr(
       'Patrik är före detta landslagstränare i taekwondo, och jag har åkt på hans träningsläger sedan jag var 14. När jag gjorde min kickboxningsdebut var det hans klubb jag tävlade för. Kul att få ge tillbaka lite.',
       "Patrik is a former national team coach in taekwondo, and I've been going to his training camps since I was 14. When I made my kickboxing debut, it was for his club. Nice to be able to give something back."
-    ),
-    delivered: tr(
-      ['Byggd för mobilen', 'Anmälan till gruppträning', 'Kundomdömen', 'Kontaktformulär'],
-      ['Built for mobile', 'Group class sign-up', 'Customer reviews', 'Contact form']
     ),
     reversed: true,
   },

@@ -32,7 +32,6 @@ export interface CaseStudyData {
   results?: CaseResult[];
   quote?: CaseQuote;
   note?: string;
-  delivered: string[];
   reversed?: boolean;
 }
 

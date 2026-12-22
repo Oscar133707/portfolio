@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, Check } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import Reveal from './Reveal';
 import BrowserFrame from './BrowserFrame';
 import PhoneFrame from './PhoneFrame';
@@ -13,7 +13,7 @@ interface CaseStudyProps {
 // Large case block: screenshot + accent media on one side, story + proof on the other.
 // `reversed` mirrors the layout on lg so stacked cases don't look identical.
 const CaseStudy: React.FC<CaseStudyProps> = ({ data }) => {
-  const { title, subtitle, description, link, screenshot, screenshotAlt, accent, results, quote, note, delivered, reversed } = data;
+  const { title, subtitle, description, link, screenshot, screenshotAlt, accent, results, quote, note, reversed } = data;
   const { tr } = useLang();
   const host = new URL(link).hostname.replace(/^www\./, '');
 
@@ -83,15 +83,6 @@ const CaseStudy: React.FC<CaseStudyProps> = ({ data }) => {
                 {note}
               </p>
             ) : null}
-
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {delivered.map((item) => (
-                <li key={item} className="inline-flex items-center gap-1.5 rounded-full border border-linje px-3 py-1.5 text-[13px] text-dump">
-                  <Check size={13} className="text-accent-ljus" strokeWidth={3} />
-                  {item}
-                </li>
-              ))}
-            </ul>
 
             <a
               href={link}

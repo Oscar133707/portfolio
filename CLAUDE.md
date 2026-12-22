@@ -68,6 +68,7 @@ root/
 │   ├── contact.ts              # Contact form → Gmail (nodemailer)
 │   └── ai-koll.ts              # AI-koll form → Gmail, plain text, replyTo = respondent
 ├── public/
+│   ├── favicon.svg / favicon.ico / apple-touch-icon.png  # "OJ" monogram, white on accent blue (letters drawn as shapes, no font)
 │   ├── ai-koll/index.html      # AI-koll pre-workshop form (standalone, no React; tokens copied from index.css; SV/EN switch, ?lang=en)
 │   ├── for hero/               # Hero section images
 │   └── compressed 2/           # About/portfolio images
@@ -266,7 +267,7 @@ Hero → AiKoll → Portfolio → Services → About → Contact. The "Så går 
 - Two large `CaseStudy` blocks from the `cases` array (`CaseStudyData[]`), then `ProjectCard`s Mindsport → Josco: a horizontal scroll-snap swipe row on mobile (<md, 85% width cards with a peek of the next), a 2-col grid on md+. The row auto-advances via `useAutoSwipe`: the active dot fills (`.dot-fyll`, 2.6 s) and its `onAnimationEnd` scrolls to the next card. Plays only while on screen, pauses on touch/wheel/focus and resumes after 10 s, never plays with prefers-reduced-motion (the global rule would make the fill end instantly and loop). Delita was removed (client switched providers).
   1. **95 Garage** — screenshot + handshake photo, results 5,0 / 250+ / 48 h (verified proof points, don't invent more).
   2. **Carlström Fitness** (baratraning.se, launched 2026-12-04) — `reversed` layout, desktop screenshot + mobile screenshot in `PhoneFrame`. No results yet; the proof slot shows Oscar's own `note` (hidden on phones, <md, to keep the case short — Oscar's call) until Patrik's quote arrives — then swap `note` for `quote: { text, name, role }`.
-- Proof slot priority in `CaseStudy`: `results` → `quote` → `note`. Accent media hangs off the right edge (never covers the screenshot's headline).
+- Proof slot priority in `CaseStudy`: `results` → `quote` → `note`. Accent media hangs off the right edge (never covers the screenshot's headline). No "delivered" feature chips (Oscar removed them Dec 2026: they said nothing new and crowded the case) — don't add them back.
 - Screenshots: `public/compressed 2/{95garage,mindsport,josco,carlstrom}-skarm.jpg` (1290×712), `carlstrom-mobil.jpg` (540 wide, iPhone 390×844 viewport)
 - Static data hardcoded in the component: `cases` (`CaseStudyData[]`) and `projects` (`Project[]`)
 
