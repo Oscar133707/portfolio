@@ -413,43 +413,6 @@ p {
   78%, 100% { opacity: 0; transform: none; }
 }
 
-/* Process timeline: connectors fill, nodes light up in sequence (plays once) */
-/* Each connector fills right before the next node lights up */
-.tl-fyll {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, rgb(var(--c-accent)), rgb(var(--c-accent-ljus)));
-  transform-origin: top;
-  transform: scaleY(0);
-  transition: transform .45s var(--ease-mjuk);
-  transition-delay: calc(.3s + var(--i) * .4s);
-}
-@media (min-width: 1024px) {
-  .tl-fyll {
-    background: linear-gradient(to right, rgb(var(--c-accent)), rgb(var(--c-accent-ljus)));
-    transform-origin: left;
-    transform: scaleX(0);
-  }
-}
-.is-visible .tl-fyll {
-  transform: none;
-}
-.tl-glod {
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  border: 1.5px solid rgb(var(--c-accent-ljus));
-  box-shadow: 0 0 0 4px rgb(var(--c-accent) / .15), 0 0 20px -4px rgb(var(--c-accent) / .55);
-  opacity: 0;
-  transform: scale(.8);
-  transition: opacity .5s var(--ease-mjuk), transform .6s var(--ease-fjader);
-  transition-delay: calc(.35s + var(--i) * .4s);
-}
-.is-visible .tl-glod {
-  opacity: 1;
-  transform: none;
-}
-
 /* Looping scenes freeze while fully off screen (useSceneInView → `scen-paus`) */
 .scen-paus,
 .scen-paus * {

@@ -8,6 +8,7 @@ interface ImageItem {
   src: string;
   alt: string;
   label: string;
+  objectPosition?: string;
 }
 
 const About: React.FC = () => {
@@ -16,6 +17,10 @@ const About: React.FC = () => {
     alt: tr('Oscar Johansson som Svensk Mästare 2026 med pokal och guldmedaljer', 'Oscar Johansson as Swedish Champion 2026 with trophy and gold medals'),
     label: tr('Svensk Mästare 2026', 'Swedish Champion 2026'),
   };
+  const emSlovenia = {
+    alt: tr('EM Slovenien 2026, Oscar Johansson med tränare', 'European Championships in Slovenia 2026, Oscar Johansson with his coach'),
+    label: tr('EM Slovenien 2026', 'European Championships, Slovenia 2026'),
+  };
   const vmCroatia = {
     alt: tr('VM Kroatien 2025, Oscar Johansson i tävling', 'World Championships in Croatia 2025, Oscar Johansson competing'),
     label: tr('VM Kroatien 2025', 'World Championships, Croatia 2025'),
@@ -23,6 +28,8 @@ const About: React.FC = () => {
   // Mix of international competition shots + one clear SM 2026 win image
   const images: ImageItem[] = [
     { src: "/compressed 2/sm2026-guld.jpg", ...smGold },
+    // Source has ~13% ceiling on top, so anchor the crop below centre (as in the desktop collage)
+    { src: "/compressed 2/em-slovenien-2026.jpg", ...emSlovenia, objectPosition: '50% 55%' },
     { src: "/compressed 2/031EAC96-CABA-47BF-B058-6D094FDB808F.jpg", alt: tr("SM-final 2025, Oscar Johansson slår motståndaren", "Swedish Championship final 2025, Oscar Johansson strikes his opponent"), label: tr("SM-final 2025", "Swedish Championship final 2025") },
     { src: "/compressed 2/IMG_3531.jpg", ...vmCroatia },
     { src: "/compressed 2/592ab3c0-18ad-4c40-9c6d-abaa3181cca6 2.jpg", alt: tr("Sveriges landslag, MMC Polen 2023", "Swedish national team, MMC Poland 2023"), label: tr("MMC Polen 2023", "MMC Poland 2023") },
@@ -56,8 +63,8 @@ const About: React.FC = () => {
                   so object-top framed the roof instead of the two subjects. */}
               <CollageImage
                 src="/compressed 2/em-slovenien-2026.jpg"
-                alt={tr('EM Slovenien 2026, Oscar Johansson med tränare', 'European Championships in Slovenia 2026, Oscar Johansson with his coach')}
-                label={tr('EM Slovenien 2026', 'European Championships, Slovenia 2026')}
+                alt={emSlovenia.alt}
+                label={emSlovenia.label}
                 imgClassName="object-[50%_55%]"
               />
               <CollageImage

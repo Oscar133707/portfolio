@@ -8,6 +8,7 @@ interface ImageItem {
   src: string;
   alt: string;
   label: string;
+  objectPosition?: string;
 }
 
 interface TaekwondoCarouselProps {
@@ -168,6 +169,7 @@ const TaekwondoCarousel: React.FC<TaekwondoCarouselProps> = ({ images }) => {
                   src={image.src}
                   alt={image.alt}
                   className="w-full h-full object-cover"
+                  style={image.objectPosition ? { objectPosition: image.objectPosition } : undefined}
                   loading={index === 0 ? 'eager' : 'lazy'}
                   decoding="async"
                 />

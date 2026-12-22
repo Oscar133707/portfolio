@@ -58,7 +58,6 @@ root/
 │   ├── ProjectCard.tsx         # Individual project cards
 │   ├── BrowserFrame.tsx        # Browser-window frame for site screenshots
 │   ├── Services.tsx            # Service bento cards with animated micro-scenes
-│   ├── Process.tsx             # 4-step process timeline (#process)
 │   ├── SectionHeading.tsx      # Shared h2 + lead
 │   ├── Reveal.tsx              # Shared scroll reveal (Framer Motion)
 │   ├── useSceneInView.ts       # Starts CSS micro-scenes when visible
@@ -206,7 +205,7 @@ guld: '#8F620C',          // medal gold, deepened for contrast on light — athl
 - Scroll lock is a single `document.body.style.overflow = isOpen ? 'hidden' : ''` — no `position:fixed`/`scrollTo` scroll-jacking
 - Escape key closes the drawer; click on the scrim closes it too
 - Smooth scroll to sections (preventDefault + scrollIntoView, relies on each section's `scroll-mt-*` — no hardcoded offset or setTimeout)
-- Links: Portfolio, Tjänster, Om mig, Kontakt (no Process, no AI-review link). The CTA button is "Gratis AI-genomgång" → `/ai-koll/` in a new tab (desktop + drawer footer); on tablets (md–lg) it shortens to "AI-genomgång" and the logo name is hidden so the row fits
+- Links: Portfolio, Tjänster, Om mig, Kontakt (no AI-audit link). The CTA button is "Gratis AI-genomgång" → `/ai-koll/` in a new tab (desktop + drawer footer); on tablets (md–lg) it shortens to "AI-genomgång" and the logo name is hidden so the row fits
 - `LangSwitch` (SV / EN) next to the CTA on desktop and next to the burger on mobile (white over the hero photo until scrolled)
 - Scroll-spy via `IntersectionObserver` over `#portfolio`, `#services`, `#about`, `#contact` highlights the active link in both desktop nav and the drawer
 - Lucide React icons
@@ -220,7 +219,7 @@ guld: '#8F620C',          // medal gold, deepened for contrast on light — athl
 **Important:** The drawer is portalled to `<body>` specifically to escape `<nav>`'s stacking/clip context — do not move it back inside `<nav>`.
 
 ### Page order (App.tsx)
-Hero → AiKoll → Portfolio → Services → Process → About → Contact. About sits right before Contact (Dec 2026, modelled on excellent-timing.com); nav links follow the same order.
+Hero → AiKoll → Portfolio → Services → About → Contact. The "Så går det till" process section was removed (Dec 2026) — Oscar's first clients will mostly be consulting/workshops, so a website-build timeline was noise; don't bring it back. About sits right before Contact (Dec 2026, modelled on excellent-timing.com); nav links follow the same order.
 
 ### Language (SV / EN)
 - `LangProvider` (index.tsx) holds the language: `?lang=en` > saved choice (`localStorage["oj-lang"]`) > Swedish. It sets `<html lang>`, the title and meta description (Swedish ones come from index.html).
@@ -285,9 +284,6 @@ Hero → AiKoll → Portfolio → Services → Process → About → Contact. Ab
 - Three compact cards in one row on lg (Webbutveckling, AI-automation, AI-konsult), each with a looping CSS micro-scene (`WebScene`: a page builds itself and goes "Publicerad"; `AiScene`: Förfrågan → AI → Svar flow with log rows; `KonsultScene`: workshop Q&A bubbles). Illustrative only — no fake numbers.
 - No index numbers and no feature checklists (Oscar removed them). Sized so the whole section fits one screen height on desktop (scenes 204px, `lg:py-12`) — keep it that way.
 - CTAs: "Diskutera ditt projekt" (#contact) on the first two, "Gratis AI-genomgång" (new tab) on AI-konsult
-
-### Process ([components/Process.tsx](components/Process.tsx))
-- Four steps (Samtal → Förslag → Bygge → Lansering); connectors fill and nodes light up once on scroll. Vertical on mobile, horizontal on lg.
 
 ### Contact ([components/Contact.tsx](components/Contact.tsx))
 **Features:**

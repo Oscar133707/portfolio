@@ -5,7 +5,6 @@ import AiKoll from './components/AiKoll';
 import About from './components/About';
 import Portfolio from './components/Portfolio';
 import Services from './components/Services';
-import Process from './components/Process';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
@@ -18,7 +17,6 @@ const App: React.FC = () => {
         <AiKoll />
         <Portfolio />
         <Services />
-        <Process />
         {/* About sits right before Contact (as on excellent-timing.com) */}
         <About />
         <Contact />

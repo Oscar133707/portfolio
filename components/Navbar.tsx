@@ -3,8 +3,8 @@ import { createPortal } from 'react-dom';
 import { Menu, X, Code2, User, Briefcase, Wrench, Mail, ClipboardCheck, ArrowUpRight } from 'lucide-react';
 import { useLang, LangSwitch, auditHref } from '../i18n';
 
-// Same order as the sections in App.tsx. Process and the AI audit section have no
-// link on purpose: the CTA button goes straight to the AI audit form instead.
+// Same order as the sections in App.tsx. The AI audit section has no link on
+// purpose: the CTA button goes straight to the AI audit form instead.
 const navLinks = [
   { sv: 'Portfolio', en: 'Portfolio', href: '#portfolio', icon: Briefcase },
   { sv: 'Tjänster', en: 'Services', href: '#services', icon: Wrench },
