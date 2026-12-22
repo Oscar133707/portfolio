@@ -31,7 +31,7 @@ const META_EN = {
   description: 'Oscar Johansson – elite athlete and freelancer in Ljungby, Sweden. Websites, AI automation and AI workshops for businesses.',
 };
 
-/** The AI review form, opened in the same language as the site */
+/** The AI audit form, opened in the same language as the site */
 export const auditHref = (lang: Lang) => (lang === 'en' ? '/ai-koll/?lang=en' : '/ai-koll/');
 
 interface LangContextValue {

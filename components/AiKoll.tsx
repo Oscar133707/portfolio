@@ -95,7 +95,7 @@ const AiKoll: React.FC = () => {
                     <ClipboardCheck size={24} />
                   </span>
                   <h2 className="font-display font-extrabold text-[2.25rem] leading-[1.05] md:text-5xl text-fg">
-                    {tr('Gratis AI-genomgång', 'Free AI review')}
+                    {tr('Gratis AI-genomgång', 'Free AI audit')}
                   </h2>
                 </div>
 
@@ -111,7 +111,7 @@ const AiKoll: React.FC = () => {
                 <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
                   {/* Opens in a new tab so the site stays open behind the form */}
                   <a href={auditHref(lang)} target="_blank" rel="noopener" className="knapp knapp-primar shrink-0 whitespace-nowrap self-start">
-                    {tr('Starta genomgången', 'Start the review')}
+                    {tr('Starta genomgången', 'Start the audit')}
                     <ArrowRight className="h-[18px] w-[18px]" />
                     <span className="sr-only">{tr(' (öppnas i ny flik)', ' (opens in a new tab)')}</span>
                   </a>

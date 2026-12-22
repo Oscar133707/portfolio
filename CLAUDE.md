@@ -228,7 +228,7 @@ Hero → AiKoll → Portfolio → Services → Process → About → Contact. Ab
 - The form at /ai-koll/ reads and writes the same key, and `auditHref(lang)` adds `?lang=en`, so site and form always match.
 
 ### AiKoll ([components/AiKoll.tsx](components/AiKoll.tsx)) and the form at /ai-koll/
-- Public name: **Gratis AI-genomgång** / Free AI review (renamed from "AI-koll" Dec 2026; the URL /ai-koll stays so shared links keep working). Email subject: "AI-genomgång: …".
+- Public name: **Gratis AI-genomgång** / Free AI audit (renamed from "AI-koll" Dec 2026; the URL /ai-koll stays so shared links keep working). Email subject: "AI-genomgång: …".
 - White `.kort` card: heading, short lead (prepares the workshop — never promises results), CTA to `/ai-koll/`, and `KollScene`, a CSS micro-scene of the form itself (`koll-*` keyframes in index.css). Keep its question texts in sync with the form.
 - The form (`public/ai-koll/index.html`) is standalone HTML posting to `api/ai-koll.ts` (Gmail, plain text, replyTo = respondent). Answers are stored with the Swedish texts in `Q`; `EN` only translates what is shown, so the email to Oscar is always Swedish (plus "Språk: engelska" when filled in English). Question 7 drives the workshop — keep it. `vercel.json` has an explicit rewrite so `/ai-koll` without slash serves the form.
 

@@ -3,8 +3,8 @@ import { createPortal } from 'react-dom';
 import { Menu, X, Code2, User, Briefcase, Wrench, Mail, ClipboardCheck, ArrowUpRight } from 'lucide-react';
 import { useLang, LangSwitch, auditHref } from '../i18n';
 
-// Same order as the sections in App.tsx. Process and the AI review section have no
-// link on purpose: the CTA button goes straight to the AI review form instead.
+// Same order as the sections in App.tsx. Process and the AI audit section have no
+// link on purpose: the CTA button goes straight to the AI audit form instead.
 const navLinks = [
   { sv: 'Portfolio', en: 'Portfolio', href: '#portfolio', icon: Briefcase },
   { sv: 'Tjänster', en: 'Services', href: '#services', icon: Wrench },
@@ -202,15 +202,15 @@ const Navbar: React.FC = () => {
               activeClassName={isScrolled ? 'text-accent-ljus' : 'text-white lg:text-accent-ljus'}
               idleClassName={isScrolled ? 'text-dump-svag hover:text-fg' : 'text-white/70 hover:text-white lg:text-dump-svag lg:hover:text-fg'}
             />
-            {/* Main CTA: the AI review form, in a new tab so the site stays open behind it */}
+            {/* Main CTA: the AI audit form, in a new tab so the site stays open behind it */}
             <a
               href={auditHref(lang)}
               target="_blank"
               rel="noopener"
               className="knapp knapp-primar min-h-[42px] whitespace-nowrap px-5 py-2"
             >
-              <span className="hidden lg:inline">{tr('Gratis AI-genomgång', 'Free AI review')}</span>
-              <span className="lg:hidden">{tr('AI-genomgång', 'AI review')}</span>
+              <span className="hidden lg:inline">{tr('Gratis AI-genomgång', 'Free AI audit')}</span>
+              <span className="lg:hidden">{tr('AI-genomgång', 'AI audit')}</span>
               <span className="sr-only">{tr(' (öppnas i ny flik)', ' (opens in a new tab)')}</span>
             </a>
           </div>
@@ -305,7 +305,7 @@ const Navbar: React.FC = () => {
                   className="knapp knapp-primar w-full"
                 >
                   <ClipboardCheck size={18} className="flex-shrink-0" />
-                  <span>{tr('Gratis AI-genomgång', 'Free AI review')}</span>
+                  <span>{tr('Gratis AI-genomgång', 'Free AI audit')}</span>
                   <ArrowUpRight size={16} className="flex-shrink-0" aria-hidden="true" />
                   <span className="sr-only">{tr(' (öppnas i ny flik)', ' (opens in a new tab)')}</span>
                 </a>

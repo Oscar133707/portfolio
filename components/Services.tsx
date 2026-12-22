@@ -271,7 +271,7 @@ const Services: React.FC = () => {
               'Workshops och rådgivning som hjälper ditt team att komma igång med AI i det ni redan gör.',
               'Workshops and advice that help your team get started with AI in the work you already do.'
             )}
-            cta={{ label: tr('Gratis AI-genomgång', 'Free AI review'), href: auditHref(lang), newTab: true }}
+            cta={{ label: tr('Gratis AI-genomgång', 'Free AI audit'), href: auditHref(lang), newTab: true }}
             delay={0.16}
           />
         </div>
