@@ -64,7 +64,11 @@ root/
 │   ├── useAutoSwipe.ts         # Auto-advance for the mobile project swipe row
 │   ├── Contact.tsx             # Contact form with validation
 │   └── Footer.tsx              # Footer with social links
+├── api/
+│   ├── contact.ts              # Contact form → Gmail (nodemailer)
+│   └── ai-koll.ts              # AI-koll form → Gmail, plain text, replyTo = respondent
 ├── public/
+│   ├── ai-koll/index.html      # AI-koll pre-workshop form (standalone, no React; tokens copied from index.css)
 │   ├── for hero/               # Hero section images
 │   └── compressed 2/           # About/portfolio images
 ├── App.tsx                     # Root component

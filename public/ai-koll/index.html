@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gratis AI-koll: 11 snabba frågor, cirka 2 minuter</title>
+<meta name="description" content="11 snabba frågor inför vår AI-workshop, cirka 2 minuter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#F1F0EC">
+<meta name="color-scheme" content="light">
+<style>
+  /* Standalone page (no React/Tailwind). Tokens copied from :root in /index.css —
+     keep the two in sync if the site palette changes. See CONFIG in <script>. */
+  :root{
+    --c-bas:241 240 236;       /* #F1F0EC page */
+    --c-bas-djup:231 230 224;  /* #E7E6E0 deeper panels */
+    --c-yta:252 252 251;       /* #FCFCFB card surface */
+    --c-fg:11 26 46;           /* #0B1A2E navy ink */
+    --c-dump:74 82 99;         /* #4A5263 muted text */
+    --c-dump-svag:94 101 115;  /* #5E6573 faint text */
+    --c-linje:222 221 215;     /* #DEDDD7 hairlines */
+    --c-accent:39 96 241;      /* #2760F1 bright blue (buttons, fills) */
+    --c-accent-ljus:31 86 224; /* #1F56E0 blue for text/icons on light */
+    --c-err:220 38 38;         /* red-600, same as the contact form */
+    --ease-mjuk:cubic-bezier(.22,1,.36,1);
+    --ease-fjader:cubic-bezier(.34,1.4,.64,1);
+    --shadow-upphojd:0 1px 2px rgb(11 26 46 / .05),0 6px 16px -6px rgb(11 26 46 / .10);
+    --shadow-svavande:0 2px 4px rgb(11 26 46 / .04),0 12px 28px -10px rgb(11 26 46 / .14),0 28px 60px -24px rgb(11 26 46 / .18);
+    --r:24px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{
+    background:
+      radial-gradient(ellipse 70% 45% at 8% -6%, rgb(var(--c-accent) / .08), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 100% 0%, rgb(255 255 255 / .6), transparent 70%),
+      rgb(var(--c-bas));
+    background-attachment:fixed;
+    font:16px/1.6 Inter,system-ui,sans-serif;font-optical-sizing:auto;color:rgb(var(--c-fg));
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+    display:flex;justify-content:center;padding:24px 14px 60px;overflow-x:hidden
+  }
+  ::selection{background:rgb(var(--c-accent));color:#fff}
+  main{width:100%;max-width:620px}
+  .brand{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;font-size:14px}
+  .brand a{color:rgb(var(--c-fg));text-decoration:none;font-weight:800;font-size:17px;letter-spacing:-.025em}
+  .brand span{color:rgb(var(--c-dump))}
+  .top{display:flex;align-items:center;gap:12px;margin-bottom:14px;color:rgb(var(--c-dump));font-size:14px;font-variant-numeric:tabular-nums}
+  .bar{flex:1;height:6px;border-radius:9px;background:rgb(var(--c-bas-djup));overflow:hidden}
+  .barFill{height:100%;width:0;border-radius:inherit;background:rgb(var(--c-accent));transition:width .45s var(--ease-mjuk)}
+  .card{position:relative;background:linear-gradient(180deg,#fff 0%,rgb(var(--c-yta)) 100%);border:1px solid rgb(var(--c-linje));border-radius:var(--r);padding:34px 30px 30px;box-shadow:var(--shadow-svavande),inset 0 1px 0 rgb(255 255 255 / .9)}
+  .card::before{content:"";position:absolute;top:0;left:24px;right:24px;height:1px;background:linear-gradient(90deg,transparent,rgb(var(--c-accent-ljus) / .75),transparent);opacity:.45;pointer-events:none}
+  .pill{display:inline-block;font-size:12.5px;font-weight:600;padding:5px 12px;border:1px solid rgb(var(--c-linje));border-radius:99px;background:#fff;color:rgb(var(--c-accent-ljus));margin-bottom:18px}
+  h1,h2{font-weight:800;margin:0 0 10px;letter-spacing:-.04em}
+  h1{font-size:clamp(34px,7vw,50px);line-height:1.02} h2{font-size:clamp(26px,5.4vw,36px);line-height:1.08}
+  /* Accent word — same blue sheen as .text-glans on the site */
+  h1 b,h2 b{font-weight:800;background-image:linear-gradient(100deg,rgb(var(--c-accent-ljus)) 0%,rgb(var(--c-accent)) 55%,rgb(74 128 247) 110%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:rgb(var(--c-dump));margin:0 0 22px}
+  .opts{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:8px}
+  .opts.col{flex-direction:column}
+  .opt{font:inherit;text-align:left;cursor:pointer;min-height:44px;padding:11px 16px;border-radius:14px;border:1px solid rgb(var(--c-linje));background:#fff;color:rgb(var(--c-fg));transition:border-color .2s var(--ease-mjuk),background-color .2s var(--ease-mjuk),box-shadow .2s var(--ease-mjuk)}
+  .opt[aria-pressed=true]{border-color:rgb(var(--c-accent));background:rgb(var(--c-accent) / .07);box-shadow:inset 0 0 0 1px rgb(var(--c-accent))}
+  .opt .k{display:inline-block;width:20px;color:rgb(var(--c-dump-svag));font-size:13px;font-variant-numeric:tabular-nums}
+  .opt[aria-pressed=true] .k{color:rgb(var(--c-accent-ljus))}
+  label.lbl{display:block;font-weight:600;font-size:14px;color:rgb(var(--c-dump));margin:14px 0 6px}
+  input[type=text],input[type=tel],input[type=email],textarea{width:100%;font:inherit;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid rgb(var(--c-linje));background:rgb(var(--c-bas));color:rgb(var(--c-fg));transition:border-color .2s var(--ease-mjuk),box-shadow .2s var(--ease-mjuk)}
+  ::placeholder{color:rgb(var(--c-dump-svag));opacity:1}
+  input:focus,textarea:focus{outline:none;border-color:rgb(var(--c-accent));box-shadow:0 0 0 3px rgb(var(--c-accent) / .3)}
+  button:focus-visible,a:focus-visible{outline:2px solid rgb(var(--c-accent));outline-offset:2px}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  textarea{min-height:110px;resize:vertical}
+  .hint{font-size:13px;color:rgb(var(--c-dump));margin-top:6px}
+  .error{color:rgb(var(--c-err));font-size:13.5px;margin-top:8px;min-height:1em}
+  .nav{display:flex;align-items:center;gap:14px;margin-top:24px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;font:inherit;font-size:15px;font-weight:600;line-height:1.2;cursor:pointer;border:0;border-radius:99px;padding:12px 24px;background:rgb(var(--c-accent));color:#fff;box-shadow:inset 0 1px 0 rgb(255 255 255 / .18),0 10px 24px -10px rgb(var(--c-accent) / .55);transition:transform .4s var(--ease-fjader),box-shadow .3s var(--ease-mjuk),background-color .25s var(--ease-mjuk),border-color .25s var(--ease-mjuk)}
+  .btn:active{transform:scale(.98)}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .btn.ghost{background:rgb(255 255 255 / .7);color:rgb(var(--c-fg));border:1px solid rgb(var(--c-linje));box-shadow:none}
+  .back{display:inline-flex;align-items:center;min-height:44px;background:none;border:0;font:inherit;color:rgb(var(--c-dump));cursor:pointer;padding:0 4px}
+  .kbd{font-size:13px;color:rgb(var(--c-dump-svag))}
+  .mic{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:4px;font:inherit;font-size:14px;font-weight:500;background:none;border:0;color:rgb(var(--c-accent-ljus));cursor:pointer;padding:0}
+  .mic.on{color:rgb(var(--c-err))}
+  .note{margin-top:14px;padding:14px 16px;border-radius:14px;background:rgb(var(--c-accent) / .06);border:1px solid rgb(var(--c-accent) / .2);font-size:14.5px}
+  .privacy{font-size:12.5px;color:rgb(var(--c-dump));margin-top:18px}
+  .done-actions{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+  .status{font-size:14px;margin-top:10px}
+  .foot{color:rgb(var(--c-dump));font-size:12.5px;text-align:center;margin-top:18px}
+  .foot a{color:inherit}
+  [hidden]{display:none!important}
+  /* Hover only on real pointers, so it never sticks after a tap */
+  @media (hover:hover){
+    .opt:hover{border-color:rgb(var(--c-accent) / .6)}
+    .btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgb(255 255 255 / .22),0 14px 32px -10px rgb(var(--c-accent) / .7)}
+    .btn.ghost:hover{background:#fff;border-color:rgb(var(--c-dump-svag) / .5);box-shadow:none}
+    .back:hover{color:rgb(var(--c-fg))}
+  }
+  @media (max-width:480px){.card{padding:26px 20px 24px}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><a href="/">Oscar Johansson</a><span>AI-workshops med Claude</span></div>
+  <div class="top" id="top" hidden><div class="bar"><div class="barFill" id="barFill"></div></div><span id="count"></span></div>
+  <section class="card" id="card" aria-live="polite"></section>
+  <p class="foot">Oscar Johansson &amp; Sixten Hultbäck · <a href="https://oscarjohansson.eu/">oscarjohansson.eu</a></p>
+</main>
+
+<script>
+/* ===================== CONFIG ===================== */
+const CONFIG = {
+  api: "/api/ai-koll",     // mejlar svaren till Oscar via Gmail (api/ai-koll.ts)
+  email: "kontakt@oscarjohansson.eu", // reserv om sändningen misslyckas
+  whatsapp: "46768084264", // reserv: "Skicka på WhatsApp" (076-808 42 64, utan inledande 0). Tomt = knappen döljs
+};
+/* ===================================================================================== */
+
+const Q = [
+  {id:"ai", type:"multi", h:"Vilken <b>AI</b> använder du?", sub:"Tryck på alla som stämmer, även vilken Claude-plan du har.",
+   opts:["ChatGPT","Gemini (Google)","Microsoft Copilot","Claude, gratisplanen","Claude Pro (betald)","Claude Max (betald)","Claude, vet inte vilken plan","Ingen än"],
+   signup:true},
+  {id:"comfort", type:"single", col:true, h:"Hur <b>van</b> är du vid AI just nu?", sub:"Inget fel svar. \"Aldrig testat\" är ett bra svar också.",
+   opts:["Aldrig testat","Testat, men kändes rörigt","Enkla frågor i en chatt","Använder den på mina egna filer och mitt jobb","Det är en del av mitt jobb, automationer också"]},
+  {id:"devices", type:"multi", h:"Vad <b>jobbar</b> du på?", sub:"Tryck på dem du använder mest.",
+   opts:["Mac (bärbar eller stationär)","Windows-dator","iPhone","Android-mobil","iPad"]},
+  {id:"work", type:"multi", h:"Hur ser ditt <b>jobb</b> ut?", sub:"Tryck på alla som passar.",
+   opts:["Jag driver eget företag","Jag är anställd","Frilans eller konsult","Investeringar eller styrelsearbete","Jag jobbar med AI eller tech","Fastighets- eller energiprojekt","Event och föreningsliv","Musik eller kreativt arbete","Mellan två saker just nu"],
+   extra:{id:"workNow", label:"Med en mening: vad jobbar du med just nu? (valfritt)", ph:"T.ex. vd på en verkstad med 20 anställda"}},
+  {id:"time", type:"multi", h:"Vad tar <b>tid</b> som du helst skulle slippa?", sub:"Tryck på alla som stämmer.",
+   opts:["Mejl och meddelanden","Admin och pappersarbete","Offerter och anbud","Fakturor och påminnelser om betalning","Rekrytering och introduktion av nyanställda","Hitta filer och dokument","Planering och schema","Inlägg i sociala medier","Rapporter och sammanställningar","Presentationer och protokoll"]},
+  {id:"files", type:"multi", h:"Var finns dina <b>filer och ditt jobb</b>?", sub:"Tryck på dem du använder varje vecka.",
+   opts:["Mappar på datorn","Google Drive","Gmail","Outlook","OneDrive eller SharePoint","Dropbox","iCloud","Excel eller Google Kalkylark","Visma eller Fortnox","Notion","Teams, Slack eller WhatsApp","Överallt, ärligt talat"]},
+  {id:"one", type:"text", h:"Vilken uppgift skulle du helst <b>slippa</b> göra själv?", sub:"Det här är det viktigaste svaret. Några ord räcker.",
+   ph:"T.ex. svara på offertförfrågningar, göra månadsrapporten, skriva platsannonser…", required:true},
+  {id:"goal", type:"single", col:true, h:"Om några månader, vad vill du <b>kunna göra</b>?",
+   opts:["Använda chatten bra till vardagssaker","Låta Claude jobba i mina filer och mappar åt mig","Bygga små verktyg som sköter delar av mitt jobb","Vet inte än, visa mig vad som går"]},
+  {id:"source", type:"single", h:"Var <b>hörde du</b> om oss?",
+   opts:["LinkedIn","Taekwondon eller en tävling","Från en kompis eller kollega","Ni kontaktade mig","Annat"],
+   friend:"Från en kompis eller kollega"},
+  {id:"offer", type:"single", col:true, h:"Vad <b>passar</b> er bäst?", sub:"Vi är båda uttagna till landslaget och tävlar på EM i Italien i april och VM i Paraguay i oktober 2027. Resorna betalar vi själva, så en sponsring går direkt till satsningen.",
+   opts:["En gratis workshop för upp till 5 personer","Sponsra vår väg till EM och VM 2027, workshopen ingår","Vet inte än, berätta mer"]},
+  {id:"ask", type:"text", h:"Något du vill <b>fråga oss</b> innan vi börjar?", sub:"Valfritt. Frågor om data, kostnad, vad som helst.",
+   ph:"Skriv här…", last:true},
+];
+
+const A = {name:"",phone:"",email:"",company:""};
+let step = -1; // -1 = om dig, 0..n-1 = frågor, n = klart
+const card = document.getElementById("card");
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+function progress(){
+  const top=document.getElementById("top");
+  top.hidden = step<0 || step>=Q.length;
+  if(step>=0 && step<Q.length){
+    document.getElementById("barFill").style.width = ((step+1)/Q.length*100)+"%";
+    document.getElementById("count").textContent = `Fråga ${step+1} av ${Q.length}`;
+  }
+}
+
+function micButton(targetId){
+  if(!SR) return "";
+  return `<button type="button" class="mic" data-mic="${targetId}">🎙 Prata i stället</button>`;
+}
+function wireMic(){
+  card.querySelectorAll("[data-mic]").forEach(b=>{
+    b.onclick=()=>{
+      const el=document.getElementById(b.dataset.mic);
+      if(b._rec){b._rec.stop();return;}
+      const r=new SR(); r.lang="sv-SE"; r.interimResults=false; b._rec=r;
+      b.classList.add("on"); b.textContent="● Lyssnar… tryck för att sluta";
+      r.onresult=e=>{const t=[...e.results].map(x=>x[0].transcript).join(" ");el.value=(el.value?el.value+" ":"")+t;};
+      r.onerror=e=>{b.textContent = e.error==="not-allowed" ? "Mikrofonen är blockerad. Tillåt den i webbläsaren, eller använd mikrofonen på tangentbordet." : "Hörde inte. Försök igen, eller använd mikrofonen på tangentbordet.";};
+      r.onend=()=>{b._rec=null;b.classList.remove("on");if(b.textContent.startsWith("●"))b.textContent="🎙 Prata i stället";el.focus();};
+      r.start();
+    };
+  });
+}
+
+function renderAbout(){
+  card.innerHTML = `
+    <span class="pill">Gratis AI-koll</span>
+    <h1>Först,<br><b>om dig</b></h1>
+    <p class="sub">Så vi vet vem du är inför workshopen. 11 snabba frågor, cirka 2 minuter.</p>
+    <label class="lbl" for="f-name">Namn</label>
+    <input id="f-name" type="text" autocomplete="name" placeholder="För- och efternamn" value="${esc(A.name)}">
+    <label class="lbl" for="f-company">Företag (om du har ett)</label>
+    <input id="f-company" type="text" autocomplete="organization" placeholder="Valfritt" value="${esc(A.company)}">
+    <label class="lbl" for="f-phone">Telefon</label>
+    <input id="f-phone" type="tel" autocomplete="tel" placeholder="070-123 45 67" value="${esc(A.phone)}">
+    <label class="lbl" for="f-email">E-post</label>
+    <input id="f-email" type="email" autocomplete="email" placeholder="du@exempel.se" value="${esc(A.email)}">
+    <input class="hp" id="f-bot" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="error" id="err"></div>
+    <div class="nav"><button class="btn" id="next">Nästa</button><span class="kbd">eller tryck Enter</span></div>
+    <p class="privacy">Bara för workshopen och för att höra av oss. Delas aldrig med någon.</p>`;
+  document.getElementById("f-name").focus();
+  document.getElementById("next").onclick = submitAbout;
+}
+function submitAbout(){
+  const v=id=>document.getElementById(id).value.trim();
+  A.bot=v("f-bot"); A.name=v("f-name"); A.company=v("f-company"); A.phone=v("f-phone"); A.email=v("f-email");
+  const err=document.getElementById("err");
+  if(A.name.split(/\s+/).length<2) return err.textContent="Skriv ditt för- och efternamn.";
+  if(A.phone.replace(/\D/g,"").length<7) return err.textContent="Lägg till ett telefonnummer vi kan nå dig på.";
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(A.email)) return err.textContent="E-postadressen ser inte rätt ut. Kolla den en gång till.";
+  go(0);
+}
+
+function renderQ(q){
+  const sel = A[q.id] || (q.type==="multi"?[]:"");
+  let body="";
+  if(q.type==="text"){
+    body = `<textarea id="f-${q.id}" placeholder="${esc(q.ph||"")}">${esc(sel)}</textarea>${micButton("f-"+q.id)}`;
+  } else {
+    body = `<div class="opts ${q.col?"col":""}" role="group" aria-label="${esc(q.h.replace(/<[^>]+>/g,""))}">` +
+      q.opts.map((o,i)=>{
+        const on = q.type==="multi" ? sel.includes(o) : sel===o;
+        return `<button type="button" class="opt" aria-pressed="${on}" data-o="${esc(o)}">${q.col?`<span class="k">${i+1}</span>`:""}${esc(o)}</button>`;
+      }).join("") + `</div>`;
+    if(q.extra) body += `<label class="lbl" for="f-${q.extra.id}">${esc(q.extra.label)}</label><input id="f-${q.extra.id}" type="text" placeholder="${esc(q.extra.ph)}" value="${esc(A[q.extra.id]||"")}">${micButton("f-"+q.extra.id)}`;
+    if(q.friend) body += `<div id="friendBox" ${sel===q.friend?"":"hidden"}><label class="lbl" for="f-friend">Vem tipsade dig?</label><input id="f-friend" type="text" placeholder="Namn (valfritt)" value="${esc(A.friend||"")}"></div>`;
+    if(q.id==="source") body += `<div id="otherBox" ${sel==="Annat"?"":"hidden"}><label class="lbl" for="f-other">Var då?</label><input id="f-other" type="text" placeholder="Valfritt" value="${esc(A.sourceOther||"")}"></div>`;
+    if(q.signup) body += `<div class="note" id="signup" hidden>Har du inget Claude-konto än? Gå till <b>claude.ai</b> och välj "Fortsätt med Google" eller använd din e-post. Gratisplanen räcker för att börja. Inte nu? Helt okej, vi fixar det tillsammans.</div>`;
+  }
+  card.innerHTML = `
+    <h2>${q.h}</h2>${q.sub?`<p class="sub">${esc(q.sub)}</p>`:""}
+    ${body}
+    <div class="error" id="err"></div>
+    <div class="nav">
+      <button class="btn" id="next">${q.last?"Skicka":"Nästa"}</button>
+      <span class="kbd">${q.type==="text"?"eller tryck Ctrl + Enter":"eller tryck Enter"}</span>
+      <button class="back" id="back" type="button">← Tillbaka</button>
+    </div>`;
+  card.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const o=b.dataset.o;
+    if(q.type==="multi"){
+      let arr=A[q.id]||[]; arr = arr.includes(o)?arr.filter(x=>x!==o):[...arr,o];
+      if(o==="Ingen än" && arr.includes(o)) arr=["Ingen än"]; else if(o!=="Ingen än") arr=arr.filter(x=>x!=="Ingen än");
+      A[q.id]=arr;
+      card.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed",arr.includes(x.dataset.o)));
+    } else {
+      A[q.id]=o;
+      card.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed",x.dataset.o===o));
+      if(q.friend) document.getElementById("friendBox").hidden = o!==q.friend;
+      if(q.id==="source") document.getElementById("otherBox").hidden = o!=="Annat";
+    }
+    if(q.signup){ const arr=A[q.id]||[]; document.getElementById("signup").hidden = arr.length===0 || arr.some(x=>x.startsWith("Claude")); }
+  });
+  if(q.signup){ const arr=A[q.id]||[]; document.getElementById("signup").hidden = arr.length===0 || arr.some(x=>x.startsWith("Claude")); }
+  document.getElementById("next").onclick=()=>submitQ(q);
+  document.getElementById("back").onclick=()=>go(step-1);
+  const first=card.querySelector("textarea,.opt"); if(first) first.focus();
+  wireMic();
+}
+function submitQ(q){
+  const err=document.getElementById("err");
+  if(q.type==="text"){
+    A[q.id]=document.getElementById("f-"+q.id).value.trim();
+    if(q.required && !A[q.id]) return err.textContent="Skriv några ord, det är det viktigaste svaret.";
+  } else {
+    if(q.extra) A[q.extra.id]=document.getElementById("f-"+q.extra.id).value.trim();
+    if(q.friend) A.friend=document.getElementById("f-friend").value.trim();
+    if(q.id==="source") A.sourceOther=document.getElementById("f-other").value.trim();
+    const v=A[q.id];
+    if(!v || (Array.isArray(v)&&!v.length)) return err.textContent = q.type==="multi"?"Välj minst ett alternativ.":"Välj ett alternativ.";
+  }
+  go(step+1);
+}
+
+function summary(){
+  const lines=[`AI-koll från ${A.name}`, A.company?`Företag: ${A.company}`:"", `Telefon: ${A.phone}`, `E-post: ${A.email}`, ""];
+  Q.forEach((q,i)=>{
+    let v=A[q.id]; if(Array.isArray(v)) v=v.join(", ");
+    if(q.id==="source"){ if(A.friend && v===q.friend) v+=` (${A.friend})`; if(A.sourceOther && v==="Annat") v+=`: ${A.sourceOther}`; }
+    lines.push(`${i+1}. ${q.h.replace(/<[^>]+>/g,"")}`, `   ${v||"–"}`);
+    if(q.extra && A[q.extra.id]) lines.push(`   Just nu: ${A[q.extra.id]}`);
+  });
+  return lines.filter((l,i)=>l!==""||i===4).join("\n");
+}
+
+let sentText = null;
+async function renderDone(){
+  const text=summary(), first=esc(A.name.split(" ")[0]);
+  if(sentText===text) return renderSent(first);
+  card.innerHTML = `<span class="pill">Skickar…</span><h1>Ett ögonblick, <b>${first}</b></h1><p class="sub">Vi skickar dina svar.</p>`;
+  try{
+    const r = await fetch(CONFIG.api,{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({name:A.name,email:A.email,company:A.company,text,botcheck:A.bot||""})});
+    if(!r.ok) throw new Error(r.status);
+    sentText=text; renderSent(first);
+  }catch(e){ renderFallback(text, first); }
+}
+function renderSent(first){
+  card.innerHTML = `
+    <span class="pill">Skickat ✓</span>
+    <h1>Tack, <b>${first}</b>!</h1>
+    <p class="sub">Vi läser dina svar och hör av oss.</p>
+    <div class="nav"><button class="back" id="back" type="button">← Ändra ett svar</button></div>`;
+  document.getElementById("back").onclick=()=>go(Q.length-1);
+}
+function renderFallback(text, first){
+  const subj=`AI-koll: ${A.name}${A.company?", "+A.company:""}`;
+  const mail = CONFIG.email ? `mailto:${CONFIG.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(text)}` : "";
+  const wa = CONFIG.whatsapp ? `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}` : "";
+  card.innerHTML = `
+    <span class="pill">Nästan klart</span>
+    <h1>Tack, <b>${first}</b>!</h1>
+    <p class="sub">Svaren gick inte att skicka härifrån. Skicka dem ${wa?"med mejl eller WhatsApp":"med mejl"} i stället, det tar en sekund.</p>
+    <div class="done-actions">
+      ${mail?`<a class="btn" href="${mail}" style="text-align:center;text-decoration:none">Skicka med mejl</a>`:""}
+      ${wa?`<a class="btn ghost" href="${wa}" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Skicka på WhatsApp</a>`:""}
+      <button class="btn ghost" id="copy">Kopiera svaren</button>
+    </div>
+    <div class="status" id="status">${(!mail&&!wa)?"(Mejl och WhatsApp är inte inställda än: kopiera svaren och skicka dem till oss.)":""}</div>
+    <div class="nav"><button class="back" id="back" type="button">← Ändra ett svar</button></div>`;
+  document.getElementById("copy").onclick=async()=>{
+    const s=document.getElementById("status");
+    try{ await navigator.clipboard.writeText(text); s.textContent="Kopierat. Klistra in det i ett meddelande till oss."; }
+    catch{ s.textContent="Kunde inte kopiera automatiskt. Markera texten och kopiera med Ctrl+C (⌘C på Mac)."; }
+  };
+  document.getElementById("back").onclick=()=>go(Q.length-1);
+}
+
+function go(n){
+  step=Math.max(-1,Math.min(n,Q.length));
+  progress();
+  if(step<0) renderAbout(); else if(step<Q.length) renderQ(Q[step]); else renderDone();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.addEventListener("keydown",e=>{
+  if(e.key!=="Enter" || step>=Q.length) return;
+  const inText = e.target.tagName==="TEXTAREA";
+  if(inText && !(e.ctrlKey||e.metaKey)) return;
+  if(e.target.classList && e.target.classList.contains("opt")) return; // Enter på ett alternativ väljer det
+  if(e.target.classList && e.target.classList.contains("mic")) return;
+  e.preventDefault(); document.getElementById("next")?.click();
+});
+document.addEventListener("keydown",e=>{
+  if(step<0||step>=Q.length||/INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  const q=Q[step]; if(!q.col) return;
+  const i=parseInt(e.key,10)-1; const b=card.querySelectorAll(".opt")[i]; if(b) b.click();
+});
+
+go(-1);
+</script>
+</body>
+</html>

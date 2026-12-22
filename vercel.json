@@ -3,6 +3,7 @@
   "outputDirectory": "dist",
   "framework": "vite",
   "rewrites": [
+    { "source": "/ai-koll", "destination": "/ai-koll/index.html" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }
