@@ -1,5 +1,5 @@
 /* ==========================================================================
-   /api/ai-koll — receives the AI-koll form (public/ai-koll/index.html), filled
+   /api/ai-koll — receives the AI review form ("Gratis AI-genomgång") (public/ai-koll/index.html), filled
    in by clients before an AI workshop, and emails the answers to Oscar as
    plain text with replyTo = the respondent. Same Gmail setup as api/contact.ts.
 
@@ -66,10 +66,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   try {
     await transporter.sendMail({
-      from: `"AI-koll" <${process.env.GMAIL_USER}>`,
+      from: `"AI-genomgång" <${process.env.GMAIL_USER}>`,
       to: TO,
       replyTo: { name, address: email },
-      subject: `AI-koll: ${name}${company ? `, ${company}` : ''}`,
+      subject: `AI-genomgång: ${name}${company ? `, ${company}` : ''}`,
       text: `${text}\n\n--\nSkickat via oscarjohansson.eu/ai-koll. Svara på mejlet så går svaret direkt till ${firstName}.`,
     });
   } catch (error) {

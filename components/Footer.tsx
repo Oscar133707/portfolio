@@ -1,7 +1,9 @@
 import React from 'react';
 import { Linkedin, Instagram, Code2 } from 'lucide-react';
+import { useLang } from '../i18n';
 
 const Footer: React.FC = () => {
+  const { tr } = useLang();
   return (
     <footer className="bg-bas-djup border-t border-linje text-dump py-14 [overflow-x:clip] w-full">
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
@@ -15,13 +17,16 @@ const Footer: React.FC = () => {
               <span className="font-display font-bold text-lg text-fg">Oscar Johansson</span>
             </div>
             <p className="text-sm text-dump-svag max-w-xs mx-auto md:mx-0 leading-relaxed">
-              Elitidrottare, webbutvecklare &amp; AI-specialist. Bygger digitala lösningar med disciplin och precision.
+              {tr(
+                'Elitidrottare, webbutvecklare & AI-specialist. Bygger digitala lösningar med disciplin och precision.',
+                'Elite athlete, web developer & AI specialist. Building digital solutions with discipline and precision.'
+              )}
             </p>
           </div>
 
           {/* Contact */}
           <div className="text-center">
-            <h4 className="text-sm font-medium text-dump-svag mb-3">Kontakt</h4>
+            <h4 className="text-sm font-medium text-dump-svag mb-3">{tr('Kontakt', 'Contact')}</h4>
             <a
               href="mailto:kontakt@oscarjohansson.eu"
               className="text-base inline-block"
@@ -32,7 +37,7 @@ const Footer: React.FC = () => {
 
           {/* Social */}
           <div className="text-center md:text-right">
-            <h4 className="text-sm font-medium text-dump-svag mb-3">Följ mig</h4>
+            <h4 className="text-sm font-medium text-dump-svag mb-3">{tr('Följ mig', 'Follow me')}</h4>
             <div className="flex justify-center md:justify-end gap-3">
               <a
                 href="https://www.instagram.com/oscar.johansso/"
@@ -61,7 +66,7 @@ const Footer: React.FC = () => {
           <p className="text-sm text-dump-svag">
             © {new Date().getFullYear()} Oscar Johansson
           </p>
-          <p className="text-xs text-dump-svag">Byggd med React · TypeScript · Tailwind</p>
+          <p className="text-xs text-dump-svag">{tr('Byggd med', 'Built with')} React · TypeScript · Tailwind</p>
         </div>
       </div>
     </footer>

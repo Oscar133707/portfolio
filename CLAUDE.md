@@ -11,7 +11,7 @@ This portfolio website showcases Oscar Johansson's elite Taekwondo journey and p
 
 **Target Audience:** Potential clients and sponsors (Swedish-speaking market)
 
-**Language:** Swedish for all user-facing content, English for code comments
+**Language:** Swedish by default, with a full English version behind the SV / EN switch (`i18n.tsx`). English for code comments
 
 **Contact:** info@oscarjohansson.eu
 
@@ -49,7 +49,7 @@ root/
 ├── components/
 │   ├── Navbar.tsx              # Fixed navbar with mobile menu
 │   ├── Hero.tsx                # Full-screen hero with split backgrounds
-│   ├── AiKoll.tsx              # AI-koll promo card (#ai-koll) right after the hero, links to /ai-koll/
+│   ├── AiKoll.tsx              # "Gratis AI-genomgång" promo card (#ai-koll) right after the hero, opens /ai-koll/ in a new tab
 │   ├── About.tsx               # About section with carousel/grid
 │   ├── TaekwondoCarousel.tsx   # Embla carousel for mobile
 │   ├── Portfolio.tsx           # 95 Garage case study + project grid
@@ -73,6 +73,7 @@ root/
 │   ├── for hero/               # Hero section images
 │   └── compressed 2/           # About/portfolio images
 ├── App.tsx                     # Root component
+├── i18n.tsx                    # LangProvider, useLang().tr(sv, en), LangSwitch, auditHref (key "oj-lang", shared with /ai-koll/)
 ├── index.tsx                   # React DOM entry point
 ├── index.html                  # HTML template with Tailwind CDN
 ├── index.css                   # Global styles and accessibility
@@ -205,7 +206,9 @@ guld: '#8F620C',          // medal gold, deepened for contrast on light — athl
 - Scroll lock is a single `document.body.style.overflow = isOpen ? 'hidden' : ''` — no `position:fixed`/`scrollTo` scroll-jacking
 - Escape key closes the drawer; click on the scrim closes it too
 - Smooth scroll to sections (preventDefault + scrollIntoView, relies on each section's `scroll-mt-*` — no hardcoded offset or setTimeout)
-- Scroll-spy via `IntersectionObserver` over `#ai-koll`, `#portfolio`, `#services`, `#process`, `#about` highlights the active link in both desktop nav and the drawer
+- Links: Portfolio, Tjänster, Om mig, Kontakt (no Process, no AI-review link). The CTA button is "Gratis AI-genomgång" → `/ai-koll/` in a new tab (desktop + drawer footer); on tablets (md–lg) it shortens to "AI-genomgång" and the logo name is hidden so the row fits
+- `LangSwitch` (SV / EN) next to the CTA on desktop and next to the burger on mobile (white over the hero photo until scrolled)
+- Scroll-spy via `IntersectionObserver` over `#portfolio`, `#services`, `#about`, `#contact` highlights the active link in both desktop nav and the drawer
 - Lucide React icons
 
 **Key Functions:**
@@ -219,7 +222,13 @@ guld: '#8F620C',          // medal gold, deepened for contrast on light — athl
 ### Page order (App.tsx)
 Hero → AiKoll → Portfolio → Services → Process → About → Contact. About sits right before Contact (Dec 2026, modelled on excellent-timing.com); nav links follow the same order.
 
+### Language (SV / EN)
+- `LangProvider` (index.tsx) holds the language: `?lang=en` > saved choice (`localStorage["oj-lang"]`) > Swedish. It sets `<html lang>`, the title and meta description (Swedish ones come from index.html).
+- Components translate inline: `const { tr } = useLang(); tr('svensk text', 'English text')` — works for strings, arrays and JSX. Data arrays that need translating are built inside the component (`getCases(tr)` in Portfolio). Add both languages for every new user-facing string.
+- The form at /ai-koll/ reads and writes the same key, and `auditHref(lang)` adds `?lang=en`, so site and form always match.
+
 ### AiKoll ([components/AiKoll.tsx](components/AiKoll.tsx)) and the form at /ai-koll/
+- Public name: **Gratis AI-genomgång** / Free AI review (renamed from "AI-koll" Dec 2026; the URL /ai-koll stays so shared links keep working). Email subject: "AI-genomgång: …".
 - White `.kort` card: heading, short lead (prepares the workshop — never promises results), CTA to `/ai-koll/`, and `KollScene`, a CSS micro-scene of the form itself (`koll-*` keyframes in index.css). Keep its question texts in sync with the form.
 - The form (`public/ai-koll/index.html`) is standalone HTML posting to `api/ai-koll.ts` (Gmail, plain text, replyTo = respondent). Answers are stored with the Swedish texts in `Q`; `EN` only translates what is shown, so the email to Oscar is always Swedish (plus "Språk: engelska" when filled in English). Question 7 drives the workshop — keep it. `vercel.json` has an explicit rewrite so `/ai-koll` without slash serves the form.
 
@@ -273,8 +282,9 @@ Hero → AiKoll → Portfolio → Services → Process → About → Contact. Ab
 
 ### Services ([components/Services.tsx](components/Services.tsx))
 **Features:**
-- Two bento cards: WebDev & AI-Automation, each with a looping CSS micro-scene (`WebScene`: a page builds itself and goes "Publicerad"; `AiScene`: Förfrågan → AI → Svar flow with log rows). Illustrative only — no fake numbers.
-- Feature lists + "Diskutera ditt projekt" CTA, responsive 2-column layout
+- Three compact cards in one row on lg (Webbutveckling, AI-automation, AI-konsult), each with a looping CSS micro-scene (`WebScene`: a page builds itself and goes "Publicerad"; `AiScene`: Förfrågan → AI → Svar flow with log rows; `KonsultScene`: workshop Q&A bubbles). Illustrative only — no fake numbers.
+- No index numbers and no feature checklists (Oscar removed them). Sized so the whole section fits one screen height on desktop (scenes 204px, `lg:py-12`) — keep it that way.
+- CTAs: "Diskutera ditt projekt" (#contact) on the first two, "Gratis AI-genomgång" (new tab) on AI-konsult
 
 ### Process ([components/Process.tsx](components/Process.tsx))
 - Four steps (Samtal → Förslag → Bygge → Lansering); connectors fill and nodes light up once on scroll. Vertical on mobile, horizontal on lg.
@@ -440,12 +450,12 @@ const Component: React.FC<Props> = ({ required, optional }) => {
 - ❌ **Hardcode years** - Use `new Date().getFullYear()` for dynamic dates
 - ❌ **Skip form validation** - Contact form validation is essential for quality
 - ❌ **Break mobile menu** - Recently fixed close functionality
-- ❌ **Mix languages in UI** - Swedish only for user-facing text (exception: the /ai-koll/ form has an explicit SV/EN switch)
+- ❌ **Mix languages in UI** - each language version must be complete: every user-facing string goes through `tr(sv, en)`
 - ❌ **Import images from relative paths** - Use public/ folder URLs
 
 ### ALWAYS Do These Things
 - ✅ **Test mobile menu** - Verify open/close/navigation after changes
-- ✅ **Preserve Swedish language** - All UI text remains in Swedish
+- ✅ **Preserve Swedish language** - Swedish stays the default; English only via the SV / EN switch
 - ✅ **Use public/ folder** - Images load from public/ for production builds
 - ✅ **Test scroll behavior** - After any navbar or section changes
 - ✅ **Maintain type safety** - All components fully typed

@@ -4,6 +4,7 @@ import Reveal from './Reveal';
 import BrowserFrame from './BrowserFrame';
 import PhoneFrame from './PhoneFrame';
 import { CaseStudyData } from '../types';
+import { useLang } from '../i18n';
 
 interface CaseStudyProps {
   data: CaseStudyData;
@@ -13,6 +14,7 @@ interface CaseStudyProps {
 // `reversed` mirrors the layout on lg so stacked cases don't look identical.
 const CaseStudy: React.FC<CaseStudyProps> = ({ data }) => {
   const { title, subtitle, description, link, screenshot, screenshotAlt, accent, results, quote, note, delivered, reversed } = data;
+  const { tr } = useLang();
   const host = new URL(link).hostname.replace(/^www\./, '');
 
   // Accent always hangs off the card's outer (right) edge so it never covers the
@@ -96,7 +98,8 @@ const CaseStudy: React.FC<CaseStudyProps> = ({ data }) => {
               rel="noopener noreferrer"
               className="knapp knapp-primar mt-8 w-full sm:w-auto"
             >
-              Besök {host}
+              {tr('Besök', 'Visit')} {host}
+              <span className="sr-only">{tr(' (öppnas i ny flik)', ' (opens in a new tab)')}</span>
               <ArrowUpRight className="h-[18px] w-[18px]" />
             </a>
           </div>

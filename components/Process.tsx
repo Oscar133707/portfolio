@@ -3,21 +3,22 @@ import { ArrowRight } from 'lucide-react';
 import Reveal from './Reveal';
 import SectionHeading from './SectionHeading';
 import { useSceneInView } from './useSceneInView';
+import { useLang } from '../i18n';
 
 interface Step {
   title: string;
   text: string;
 }
 
-// Plain description of how a project runs — deliberately no promises (response times, fixed prices etc.)
-const steps: Step[] = [
-  { title: 'Samtal', text: 'Vi pratar om din verksamhet och vad webbplatsen ska åstadkomma.' },
-  { title: 'Förslag', text: 'Jag tar fram ett upplägg och ett pris utifrån dina mål.' },
-  { title: 'Bygge', text: 'Jag designar och bygger, och du får se arbetet växa fram under tiden.' },
-  { title: 'Lansering', text: 'Sidan går live och du får en genomgång av hur allt fungerar.' },
-];
-
 const Process: React.FC = () => {
+  const { tr } = useLang();
+  // Plain description of how a project runs — deliberately no promises (response times, fixed prices etc.)
+  const steps: Step[] = [
+    { title: tr('Samtal', 'Call'), text: tr('Vi pratar om din verksamhet och vad webbplatsen ska åstadkomma.', 'We talk about your business and what the website should achieve.') },
+    { title: tr('Förslag', 'Proposal'), text: tr('Jag tar fram ett upplägg och ett pris utifrån dina mål.', 'I put together a plan and a price based on your goals.') },
+    { title: tr('Bygge', 'Build'), text: tr('Jag designar och bygger, och du får se arbetet växa fram under tiden.', 'I design and build, and you get to watch the work take shape.') },
+    { title: tr('Lansering', 'Launch'), text: tr('Sidan går live och du får en genomgång av hur allt fungerar.', 'The site goes live and you get a walkthrough of how everything works.') },
+  ];
   const [ref, visible] = useSceneInView<HTMLOListElement>(0.3);
 
   return (
@@ -25,8 +26,8 @@ const Process: React.FC = () => {
       <div className="skiljelinje absolute inset-x-0 top-0" aria-hidden="true" />
       <div className="max-w-7xl mx-auto relative z-10">
         <SectionHeading
-          title="Så går det till"
-          lead="Från första samtal till färdig webbplats, i fyra tydliga steg."
+          title={tr('Så går det till', 'How it works')}
+          lead={tr('Från första samtal till färdig webbplats, i fyra tydliga steg.', 'From the first call to a finished website, in four clear steps.')}
         />
 
         <ol ref={ref} className={`grid grid-cols-1 lg:grid-cols-4 lg:gap-6 ${visible ? 'is-visible' : ''}`}>
@@ -60,10 +61,10 @@ const Process: React.FC = () => {
 
         <Reveal className="mt-12 flex flex-col sm:flex-row sm:items-center gap-4">
           <a href="#contact" className="knapp knapp-primar">
-            Boka ett samtal
+            {tr('Boka ett samtal', 'Book a call')}
             <ArrowRight className="h-[18px] w-[18px]" />
           </a>
-          <p className="text-dump text-[15px]">Första steget är ett samtal om din verksamhet.</p>
+          <p className="text-dump text-[15px]">{tr('Första steget är ett samtal om din verksamhet.', 'The first step is a conversation about your business.')}</p>
         </Reveal>
       </div>
     </section>

@@ -1,20 +1,22 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { Menu, X, Code2, User, Briefcase, Wrench, Workflow, Calendar, Mail, ClipboardCheck } from 'lucide-react';
+import { Menu, X, Code2, User, Briefcase, Wrench, Mail, ClipboardCheck, ArrowUpRight } from 'lucide-react';
+import { useLang, LangSwitch, auditHref } from '../i18n';
 
-// Same order as the sections in App.tsx
+// Same order as the sections in App.tsx. Process and the AI review section have no
+// link on purpose: the CTA button goes straight to the AI review form instead.
 const navLinks = [
-  { name: 'AI-koll', href: '#ai-koll', icon: ClipboardCheck },
-  { name: 'Portfolio', href: '#portfolio', icon: Briefcase },
-  { name: 'Tjänster', href: '#services', icon: Wrench },
-  { name: 'Process', href: '#process', icon: Workflow },
-  { name: 'Om Mig', href: '#about', icon: User },
+  { sv: 'Portfolio', en: 'Portfolio', href: '#portfolio', icon: Briefcase },
+  { sv: 'Tjänster', en: 'Services', href: '#services', icon: Wrench },
+  { sv: 'Om mig', en: 'About', href: '#about', icon: User },
+  { sv: 'Kontakt', en: 'Contact', href: '#contact', icon: Mail },
 ];
 
 // Sections tracked by the scroll-spy — ids must match the sections in App.tsx
-const spySectionIds = ['ai-koll', 'portfolio', 'services', 'process', 'about'];
+const spySectionIds = ['portfolio', 'services', 'about', 'contact'];
 
 const Navbar: React.FC = () => {
+  const { lang, tr } = useLang();
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -165,7 +167,8 @@ const Navbar: React.FC = () => {
               <Code2 size={22} strokeWidth={2.25} />
             </div>
             {/* White while the nav floats over the mobile hero photo, navy once the light glass bar appears */}
-            <span className={`whitespace-nowrap font-display font-bold text-lg tracking-tight transition-colors duration-300 ${isScrolled ? 'text-fg' : 'text-white lg:text-fg'}`}>
+            {/* Name hidden only on tablets (md–lg), where the five nav items need the room */}
+            <span className={`md:max-lg:sr-only whitespace-nowrap font-display font-bold text-lg tracking-tight transition-colors duration-300 ${isScrolled ? 'text-fg' : 'text-white lg:text-fg'}`}>
               Oscar Johansson
             </span>
           </a>
@@ -176,7 +179,7 @@ const Navbar: React.FC = () => {
               const isActive = activeId === link.href.replace('#', '');
               return (
                 <a
-                  key={link.name}
+                  key={link.href}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
                   className={`whitespace-nowrap text-[15px] font-medium transition-colors relative group ${
@@ -185,7 +188,7 @@ const Navbar: React.FC = () => {
                       : isActive ? 'text-white lg:text-fg' : 'text-white/80 hover:text-white lg:text-dump lg:hover:text-fg'
                   }`}
                 >
-                  {link.name}
+                  {tr(link.sv, link.en)}
                   <span
                     className={`absolute -bottom-1 left-0 h-0.5 rounded-full bg-accent-ljus transition-all duration-300 ease-mjuk ${
                       isActive ? 'w-full' : 'w-0 group-hover:w-full'
@@ -194,22 +197,35 @@ const Navbar: React.FC = () => {
                 </a>
               );
             })}
+            <LangSwitch
+              className="!ml-3 lg:!ml-5"
+              activeClassName={isScrolled ? 'text-accent-ljus' : 'text-white lg:text-accent-ljus'}
+              idleClassName={isScrolled ? 'text-dump-svag hover:text-fg' : 'text-white/70 hover:text-white lg:text-dump-svag lg:hover:text-fg'}
+            />
+            {/* Main CTA: the AI review form, in a new tab so the site stays open behind it */}
             <a
-              href="#contact"
-              onClick={(e) => handleNavClick(e, '#contact')}
+              href={auditHref(lang)}
+              target="_blank"
+              rel="noopener"
               className="knapp knapp-primar min-h-[42px] whitespace-nowrap px-5 py-2"
             >
-              Boka samtal
+              <span className="hidden lg:inline">{tr('Gratis AI-genomgång', 'Free AI review')}</span>
+              <span className="lg:hidden">{tr('AI-genomgång', 'AI review')}</span>
+              <span className="sr-only">{tr(' (öppnas i ny flik)', ' (opens in a new tab)')}</span>
             </a>
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden">
+          <div className="md:hidden flex items-center gap-1">
+            <LangSwitch
+              activeClassName={isScrolled ? 'text-accent-ljus' : 'text-white'}
+              idleClassName={isScrolled ? 'text-dump-svag' : 'text-white/55'}
+            />
             <button
               ref={burgerRef}
               onClick={toggleMenu}
               className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-linje bg-yta/90 text-fg backdrop-blur-md transition-colors focus:outline-none"
-              aria-label={isOpen ? 'Stäng meny' : 'Öppna meny'}
+              aria-label={isOpen ? tr('Stäng meny', 'Close menu') : tr('Öppna meny', 'Open menu')}
               aria-expanded={isOpen}
             >
               <Menu size={22} />
@@ -236,7 +252,7 @@ const Navbar: React.FC = () => {
               ref={drawerRef}
               role="dialog"
               aria-modal="true"
-              aria-label="Mobilmeny"
+              aria-label={tr('Mobilmeny', 'Mobile menu')}
               // Keeps the off-screen drawer out of the tab order and the a11y tree
               inert={!isOpen}
               className={`md:hidden fixed inset-y-0 right-0 z-[70] flex w-[86%] max-w-sm flex-col border-l border-linje bg-yta shadow-svavande transition-transform duration-500 ease-panel ${
@@ -246,13 +262,13 @@ const Navbar: React.FC = () => {
               {/* Header */}
               <div className="flex items-center justify-between border-b border-linje px-5 py-5">
                 <span className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-dump">
-                  Meny
+                  {tr('Meny', 'Menu')}
                 </span>
                 <button
                   ref={closeRef}
                   onClick={() => setIsOpen(false)}
                   className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-linje text-fg focus:outline-none"
-                  aria-label="Stäng meny"
+                  aria-label={tr('Stäng meny', 'Close menu')}
                 >
                   <X size={20} />
                 </button>
@@ -265,7 +281,7 @@ const Navbar: React.FC = () => {
                   const isActive = activeId === link.href.replace('#', '');
                   return (
                     <a
-                      key={link.name}
+                      key={link.href}
                       href={link.href}
                       onClick={(e) => handleNavClick(e, link.href)}
                       className={`flex items-center gap-3 rounded-xl px-4 py-3 font-display text-base font-semibold transition-colors duration-200 ${
@@ -273,7 +289,7 @@ const Navbar: React.FC = () => {
                       }`}
                     >
                       <Icon size={20} className="flex-shrink-0" />
-                      <span>{link.name}</span>
+                      <span>{tr(link.sv, link.en)}</span>
                     </a>
                   );
                 })}
@@ -282,12 +298,16 @@ const Navbar: React.FC = () => {
               {/* Footer */}
               <div className="space-y-3 border-t border-linje px-5 py-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
                 <a
-                  href="#contact"
-                  onClick={(e) => handleNavClick(e, '#contact')}
+                  href={auditHref(lang)}
+                  target="_blank"
+                  rel="noopener"
+                  onClick={() => setIsOpen(false)}
                   className="knapp knapp-primar w-full"
                 >
-                  <Calendar size={18} className="flex-shrink-0" />
-                  <span>Boka ett samtal</span>
+                  <ClipboardCheck size={18} className="flex-shrink-0" />
+                  <span>{tr('Gratis AI-genomgång', 'Free AI review')}</span>
+                  <ArrowUpRight size={16} className="flex-shrink-0" aria-hidden="true" />
+                  <span className="sr-only">{tr(' (öppnas i ny flik)', ' (opens in a new tab)')}</span>
                 </a>
                 <a
                   href="mailto:info@oscarjohansson.eu"

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Trophy } from 'lucide-react';
 import { EASE_MJUK } from './Reveal';
+import { useLang } from '../i18n';
 
 // Full-bleed crossfade images for the mobile/tablet hero (strong, portrait-friendly shots)
 const mobileHeroImages = [
@@ -10,13 +11,13 @@ const mobileHeroImages = [
   '/compressed 2/IMG_3531.jpg',
 ];
 
-// Headline lines slide up from behind a mask, one after another
-const headlineLines: React.ReactNode[] = [
-  'Elitidrottare',
-  <>&amp; <span className="text-glans">webbutvecklare</span></>,
-];
-
 const Hero: React.FC = () => {
+  const { tr } = useLang();
+  // Headline lines slide up from behind a mask, one after another
+  const headlineLines: React.ReactNode[] = [
+    tr('Elitidrottare', 'Elite athlete'),
+    <>&amp; <span className="text-glans">{tr('frilansare', 'freelancer')}</span></>,
+  ];
   const reduce = useReducedMotion();
   const { scrollY } = useScroll();
   // Gentle parallax on the desktop hero photo
@@ -93,8 +94,10 @@ const Hero: React.FC = () => {
               transition={{ duration: 0.7, ease: EASE_MJUK, delay: 0.4 }}
               className="mt-7 max-w-xl mx-auto lg:mx-0 text-lg sm:text-xl text-white/90 lg:text-dump max-lg:[text-shadow:0_1px_14px_rgb(11_26_46/0.55)] leading-[1.7]"
             >
-              Jag skapar moderna webbplatser och automatiserar affärsprocesser med AI.
-              Låt mig ta din verksamhet till nästa nivå med smart teknik.
+              {tr(
+                'Jag skapar moderna webbplatser och automatiserar affärsprocesser med AI. Låt mig ta din verksamhet till nästa nivå med smart teknik.',
+                'I build modern websites and automate business processes with AI. Let me take your business to the next level with smart technology.'
+              )}
             </motion.p>
 
             <motion.div
@@ -104,11 +107,11 @@ const Hero: React.FC = () => {
               className="mt-10 flex flex-col sm:flex-row justify-center lg:justify-start items-stretch sm:items-center gap-3"
             >
               <a href="#portfolio" className="knapp knapp-primar">
-                Se mina projekt
+                {tr('Se mina projekt', 'See my work')}
                 <ArrowRight className="h-[18px] w-[18px]" />
               </a>
               <a href="#contact" className="knapp knapp-sekundar max-lg:bg-white">
-                Boka ett samtal
+                {tr('Boka ett samtal', 'Book a call')}
               </a>
             </motion.div>
           </div>
@@ -131,7 +134,7 @@ const Hero: React.FC = () => {
                 <div className="relative overflow-hidden rounded-[1.3rem]">
                   <img
                     src="/compressed 2/sm2026-jubel.jpg"
-                    alt="Oscar Johansson firar seger på tävling i Taekwon-do"
+                    alt={tr('Oscar Johansson firar seger på tävling i Taekwon-do', 'Oscar Johansson celebrating a win at a Taekwon-do competition')}
                     className="w-full h-full object-cover aspect-[4/5]"
                     loading="eager"
                     decoding="async"
@@ -150,7 +153,7 @@ const Hero: React.FC = () => {
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-guld/15 text-guld">
                   <Trophy size={18} />
                 </span>
-                <span className="font-display font-semibold text-[15px] text-fg leading-tight">Svensk Mästare 2026</span>
+                <span className="font-display font-semibold text-[15px] text-fg leading-tight">{tr('Svensk Mästare 2026', 'Swedish Champion 2026')}</span>
               </motion.div>
             </motion.div>
           </div>

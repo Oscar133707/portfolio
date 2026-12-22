@@ -2,6 +2,7 @@ import React, { useEffect, useCallback, useState } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useLang } from '../i18n';
 
 interface ImageItem {
   src: string;
@@ -14,6 +15,7 @@ interface TaekwondoCarouselProps {
 }
 
 const TaekwondoCarousel: React.FC<TaekwondoCarouselProps> = ({ images }) => {
+  const { tr } = useLang();
   const [emblaRef, emblaApi] = useEmblaCarousel(
     {
       loop: true,
@@ -147,7 +149,7 @@ const TaekwondoCarousel: React.FC<TaekwondoCarouselProps> = ({ images }) => {
     <div
       className="block lg:hidden w-full focus:outline-none"
       role="region"
-      aria-label="Taekwon-do competition photos carousel"
+      aria-label={tr('Bildspel med tävlingsbilder från Taekwon-do', 'Taekwon-do competition photos')}
       aria-live="polite"
       tabIndex={0}
       onKeyDown={handleKeyDown}
@@ -188,14 +190,14 @@ const TaekwondoCarousel: React.FC<TaekwondoCarouselProps> = ({ images }) => {
             <button
               onClick={scrollPrev}
               className="absolute left-2 top-1/2 -translate-y-1/2 z-10 bg-black/30 hover:bg-black/50 rounded-full p-2 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
-              aria-label="Previous image"
+              aria-label={tr('Föregående bild', 'Previous image')}
             >
               <ChevronLeft className="w-6 h-6 text-white" />
             </button>
             <button
               onClick={scrollNext}
               className="absolute right-2 top-1/2 -translate-y-1/2 z-10 bg-black/30 hover:bg-black/50 rounded-full p-2 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
-              aria-label="Next image"
+              aria-label={tr('Nästa bild', 'Next image')}
             >
               <ChevronRight className="w-6 h-6 text-white" />
             </button>

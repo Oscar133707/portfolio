@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gratis AI-koll: 11 snabba frågor, cirka 2 minuter</title>
+<title>Gratis AI-genomgång: 11 snabba frågor, cirka 2 minuter</title>
 <meta name="description" content="11 snabba frågor inför vår AI-workshop, cirka 2 minuter.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -157,7 +157,8 @@ const Q = [
 /* ===================== Språk / Language =====================
    Svaren sparas alltid med de svenska texterna i Q (logiken och mejlet till
    Oscar är på svenska). EN översätter bara det som visas. ?lang=en i länken
-   öppnar formuläret på engelska; valet sparas i localStorage.
+   öppnar formuläret på engelska; valet sparas i localStorage ("oj-lang",
+   samma nyckel som startsidan i i18n.tsx, så att sidan och formuläret följs åt).
    ============================================================ */
 const EN = {
   ai:{h:"Which <b>AI</b> do you use?", sub:"Tap all that apply, including which Claude plan you have.",
@@ -186,8 +187,8 @@ const EN = {
 
 const UI = {
   sv:{
-    title:"Gratis AI-koll: 11 snabba frågor, cirka 2 minuter", tagline:"AI-workshops med Claude",
-    pill:"Gratis AI-koll", aboutH:"Först,<br><b>om dig</b>", aboutSub:"Så vi vet vem du är inför workshopen. 11 snabba frågor, cirka 2 minuter.",
+    title:"Gratis AI-genomgång: 11 snabba frågor, cirka 2 minuter", tagline:"AI-workshops med Claude",
+    pill:"Gratis AI-genomgång", aboutH:"Först,<br><b>om dig</b>", aboutSub:"Så vi vet vem du är inför workshopen. 11 snabba frågor, cirka 2 minuter.",
     name:"Namn", namePh:"För- och efternamn", company:"Företag (om du har ett)", optional:"Valfritt",
     phone:"Telefon", phonePh:"070-123 45 67", email:"E-post", emailPh:"du@exempel.se",
     privacy:"Bara för workshopen och för att höra av oss. Delas aldrig med någon.",
@@ -209,8 +210,8 @@ const UI = {
     copied:"Kopierat. Klistra in det i ett meddelande till oss.", copyFail:"Kunde inte kopiera automatiskt. Markera texten och kopiera med Ctrl+C (⌘C på Mac).",
   },
   en:{
-    title:"Free AI check: 11 quick questions, about 2 minutes", tagline:"AI workshops with Claude",
-    pill:"Free AI check", aboutH:"First,<br><b>about you</b>", aboutSub:"So we know who you are before the workshop. 11 quick questions, about 2 minutes.",
+    title:"Free AI review: 11 quick questions, about 2 minutes", tagline:"AI workshops with Claude",
+    pill:"Free AI review", aboutH:"First,<br><b>about you</b>", aboutSub:"So we know who you are before the workshop. 11 quick questions, about 2 minutes.",
     name:"Name", namePh:"First and last name", company:"Company (if you have one)", optional:"Optional",
     phone:"Phone", phonePh:"+46 70 123 45 67", email:"Email", emailPh:"you@example.com",
     privacy:"Only for the workshop and to get in touch. Never shared with anyone.",
@@ -236,7 +237,7 @@ const UI = {
 let LANG = (()=>{
   const fromUrl = new URLSearchParams(location.search).get("lang");
   if(fromUrl==="en"||fromUrl==="sv") return fromUrl;
-  try{ const saved=localStorage.getItem("ai-koll-lang"); if(saved==="en"||saved==="sv") return saved; }catch{}
+  try{ const saved=localStorage.getItem("oj-lang"); if(saved==="en"||saved==="sv") return saved; }catch{}
   return "sv";
 })();
 const t = k => UI[LANG][k];
@@ -391,7 +392,7 @@ function submitQ(q){
 
 // The email to Oscar is always in Swedish, whatever language the form was filled in
 function summary(){
-  const lines=[`AI-koll från ${A.name}`, A.company?`Företag: ${A.company}`:"", `Telefon: ${A.phone}`, `E-post: ${A.email}`, LANG==="en"?"Språk: engelska (svara på engelska)":"", ""];
+  const lines=[`AI-genomgång från ${A.name}`, A.company?`Företag: ${A.company}`:"", `Telefon: ${A.phone}`, `E-post: ${A.email}`, LANG==="en"?"Språk: engelska (svara på engelska)":"", ""];
   Q.forEach((q,i)=>{
     let v=A[q.id]; if(Array.isArray(v)) v=v.join(", ");
     if(q.id==="source"){ if(A.friend && v===q.friend) v+=` (${A.friend})`; if(A.sourceOther && v==="Annat") v+=`: ${A.sourceOther}`; }
@@ -424,7 +425,7 @@ function renderSent(first){
   document.getElementById("back").onclick=()=>go(Q.length-1);
 }
 function renderFallback(text, first){
-  const subj=`AI-koll: ${A.name}${A.company?", "+A.company:""}`;
+  const subj=`AI-genomgång: ${A.name}${A.company?", "+A.company:""}`;
   const mail = CONFIG.email ? `mailto:${CONFIG.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(text)}` : "";
   const wa = CONFIG.whatsapp ? `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}` : "";
   card.innerHTML = `
@@ -458,7 +459,7 @@ function setLang(l){
   if(l===LANG) return;
   if(step<0) readAbout(); else if(step<Q.length) readQ(Q[step]);
   LANG=l;
-  try{ localStorage.setItem("ai-koll-lang", l); }catch{}
+  try{ localStorage.setItem("oj-lang", l); }catch{}
   const url=new URL(location.href); url.searchParams.set("lang", l); history.replaceState(null,"",url);
   applyLangChrome(); progress();
   if(step<0) renderAbout();

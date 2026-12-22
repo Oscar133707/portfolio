@@ -4,8 +4,10 @@ import { motion } from 'framer-motion';
 import Reveal from './Reveal';
 import { Mail, Send, Loader2, CheckCircle, Check, ChevronDown } from 'lucide-react';
 import { ContactFormData } from '../types';
+import { useLang } from '../i18n';
 
 const Contact: React.FC = () => {
+  const { tr } = useLang();
   const { register, handleSubmit, formState: { errors, isSubmitting }, reset } = useForm<ContactFormData>();
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [submitError, setSubmitError] = useState(false);
@@ -64,12 +66,20 @@ const Contact: React.FC = () => {
     }
   };
 
-  const whyMe = [
-    "Snabb leverans och tydlig kommunikation",
-    "Modern teknik som är framtidssäkrad",
-    "Fokus på affärsnytta och ROI",
-    "Du stöttar en ung elitidrottare",
-  ];
+  const whyMe = tr(
+    [
+      "Snabb leverans och tydlig kommunikation",
+      "Modern teknik som är framtidssäkrad",
+      "Fokus på affärsnytta och ROI",
+      "Du stöttar en ung elitidrottare",
+    ],
+    [
+      "Fast delivery and clear communication",
+      "Modern, future-proof technology",
+      "Focus on business value and ROI",
+      "You support a young elite athlete",
+    ]
+  );
 
   return (
     <section id="contact" className="yta-textur relative py-20 md:py-28 bg-bas-djup scroll-mt-24 [overflow:clip] w-full px-5 sm:px-6 lg:px-8">
@@ -81,11 +91,13 @@ const Contact: React.FC = () => {
           {/* Text content */}
           <Reveal>
             <h2 className="font-display font-extrabold text-[2.5rem] leading-[1.05] md:text-6xl mb-6 text-fg">
-              Redo att starta ditt nästa projekt?
+              {tr('Redo att starta ditt nästa projekt?', 'Ready to start your next project?')}
             </h2>
             <p className="text-dump text-lg mb-10 leading-[1.7] max-w-md">
-              Oavsett om du behöver en ny webbplats, vill automatisera dina processer eller bara vill
-              bolla idéer. Hör av dig! Jag är alltid öppen för att diskutera nya projekt.
+              {tr(
+                'Oavsett om du behöver en ny webbplats, vill automatisera dina processer eller bara vill bolla idéer. Hör av dig! Jag är alltid öppen för att diskutera nya projekt.',
+                "Whether you need a new website, want to automate your processes or just want to bounce some ideas around, get in touch! I'm always open to discussing new projects."
+              )}
             </p>
 
             <div className="flex items-center gap-4 mb-12">
@@ -93,7 +105,7 @@ const Contact: React.FC = () => {
                 <Mail size={22} />
               </div>
               <div>
-                <p className="text-sm text-dump-svag">E-post</p>
+                <p className="text-sm text-dump-svag">{tr('E-post', 'Email')}</p>
                 <a href="mailto:kontakt@oscarjohansson.eu" className="text-lg font-semibold">
                   kontakt@oscarjohansson.eu
                 </a>
@@ -101,7 +113,7 @@ const Contact: React.FC = () => {
             </div>
 
             <div>
-              <h3 className="font-display font-bold text-xl mb-4 text-fg">Varför anlita mig?</h3>
+              <h3 className="font-display font-bold text-xl mb-4 text-fg">{tr('Varför anlita mig?', 'Why work with me?')}</h3>
               <ul className="space-y-3">
                 {whyMe.map((item) => (
                   <li key={item} className="flex items-center gap-3 text-dump">
@@ -118,15 +130,15 @@ const Contact: React.FC = () => {
           {/* Contact form */}
           <Reveal delay={0.1}>
             <div className="kort p-6 sm:p-8 md:p-9">
-              <h3 className="font-display text-2xl md:text-3xl font-bold text-fg mb-6">Skicka en förfrågan</h3>
+              <h3 className="font-display text-2xl md:text-3xl font-bold text-fg mb-6">{tr('Skicka en förfrågan', 'Send an enquiry')}</h3>
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
 
                 <div>
-                  <label className="block text-sm font-medium text-dump mb-2">Namn</label>
+                  <label className="block text-sm font-medium text-dump mb-2">{tr('Namn', 'Name')}</label>
                   <input
-                    {...register("name", { required: "Vänligen ange ditt namn" })}
+                    {...register("name", { required: tr("Vänligen ange ditt namn", "Please enter your name") })}
                     className="w-full min-h-[44px] px-4 py-3 rounded-xl bg-bas border border-linje text-fg placeholder:text-dump-svag focus:border-accent focus:ring-2 focus:ring-accent/30 outline-none transition-colors duration-200"
-                    placeholder="Ditt namn"
+                    placeholder={tr('Ditt namn', 'Your name')}
                     aria-invalid={errors.name ? "true" : "false"}
                   />
                   {errors.name && <p className="text-red-600 text-sm mt-1.5">{errors.name.message}</p>}
@@ -137,18 +149,18 @@ const Contact: React.FC = () => {
                   <input
                     type="email"
                     {...register("email", {
-                      required: "Vänligen ange din email",
-                      pattern: { value: /^\S+@\S+$/i, message: "Ogiltig e-postadress" }
+                      required: tr("Vänligen ange din email", "Please enter your email"),
+                      pattern: { value: /^\S+@\S+$/i, message: tr("Ogiltig e-postadress", "Invalid email address") }
                     })}
                     className="w-full min-h-[44px] px-4 py-3 rounded-xl bg-bas border border-linje text-fg placeholder:text-dump-svag focus:border-accent focus:ring-2 focus:ring-accent/30 outline-none transition-colors duration-200"
-                    placeholder="din@email.com"
+                    placeholder={tr('din@email.com', 'you@email.com')}
                     aria-invalid={errors.email ? "true" : "false"}
                   />
                   {errors.email && <p className="text-red-600 text-sm mt-1.5">{errors.email.message}</p>}
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-dump mb-2">Jag är intresserad av:</label>
+                  <label className="block text-sm font-medium text-dump mb-2">{tr('Jag är intresserad av:', "I'm interested in:")}</label>
                   {isMobile ? (
                     <div className="relative">
                       <select
@@ -156,11 +168,11 @@ const Contact: React.FC = () => {
                         defaultValue=""
                         className="w-full min-h-[44px] appearance-none px-4 py-3 pr-11 rounded-xl bg-bas border border-linje text-fg placeholder:text-dump-svag focus:border-accent focus:ring-2 focus:ring-accent/30 outline-none transition-colors duration-200 "
                       >
-                        <option value="">Välj tjänst</option>
-                        <option value="webDev">Webbutveckling</option>
-                        <option value="aiAutomation">AI-Automation</option>
-                        <option value="both">Båda</option>
-                        <option value="unsure">Vet inte än</option>
+                        <option value="">{tr('Välj tjänst', 'Choose a service')}</option>
+                        <option value="webDev">{tr('Webbutveckling', 'Web development')}</option>
+                        <option value="aiAutomation">{tr('AI-Automation', 'AI automation')}</option>
+                        <option value="both">{tr('Båda', 'Both')}</option>
+                        <option value="unsure">{tr('Vet inte än', 'Not sure yet')}</option>
                       </select>
                       <ChevronDown
                         size={18}
@@ -172,24 +184,24 @@ const Contact: React.FC = () => {
                     <div className="flex flex-col sm:flex-row gap-3">
                       <label className="flex items-center gap-2.5 cursor-pointer bg-bas px-4 py-3 rounded-xl border border-linje text-fg hover:border-dump-svag transition-colors flex-1">
                         <input type="checkbox" {...register("services.webDev")} className="w-4 h-4 accent-accent rounded" />
-                        <span className="text-sm">Webbutveckling</span>
+                        <span className="text-sm">{tr('Webbutveckling', 'Web development')}</span>
                       </label>
                       <label className="flex items-center gap-2.5 cursor-pointer bg-bas px-4 py-3 rounded-xl border border-linje text-fg hover:border-dump-svag transition-colors flex-1">
                         <input type="checkbox" {...register("services.aiAutomation")} className="w-4 h-4 accent-accent rounded" />
-                        <span className="text-sm">AI-Automation</span>
+                        <span className="text-sm">{tr('AI-Automation', 'AI automation')}</span>
                       </label>
                     </div>
                   )}
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-dump mb-2">Meddelande</label>
+                  <label className="block text-sm font-medium text-dump mb-2">{tr('Meddelande', 'Message')}</label>
                   <textarea
-                    {...register("message", { required: "Vänligen skriv ett meddelande" })}
+                    {...register("message", { required: tr("Vänligen skriv ett meddelande", "Please write a message") })}
                     rows={5}
                     minLength={10}
                     className="w-full min-h-[130px] px-4 py-3 rounded-xl bg-bas border border-linje text-fg placeholder:text-dump-svag focus:border-accent focus:ring-2 focus:ring-accent/30 outline-none transition-colors duration-200 resize-none"
-                    placeholder="Berätta kort om ditt projekt..."
+                    placeholder={tr('Berätta kort om ditt projekt...', 'Tell me briefly about your project...')}
                   />
                   {errors.message && <p className="text-red-600 text-sm mt-1.5">{errors.message.message}</p>}
                 </div>
@@ -202,7 +214,7 @@ const Contact: React.FC = () => {
                     className="p-4 bg-red-50 border border-red-200 rounded-xl"
                   >
                     <p className="text-red-700 text-sm font-medium">
-                      Något gick fel. Försök igen eller kontakta mig direkt på{' '}
+                      {tr('Något gick fel. Försök igen eller kontakta mig direkt på', 'Something went wrong. Try again or contact me directly at')}{' '}
                       <a href="mailto:kontakt@oscarjohansson.eu" className="underline">kontakt@oscarjohansson.eu</a>
                     </p>
                   </motion.div>
@@ -217,7 +229,7 @@ const Contact: React.FC = () => {
                   >
                     <CheckCircle className="text-emerald-600 flex-shrink-0" size={20} />
                     <p className="text-emerald-800 text-sm font-medium">
-                      Tack för ditt meddelande! Jag återkommer inom kort.
+                      {tr('Tack för ditt meddelande! Jag återkommer inom kort.', "Thanks for your message! I'll get back to you shortly.")}
                     </p>
                   </motion.div>
                 )}
@@ -230,11 +242,11 @@ const Contact: React.FC = () => {
                   {isSubmitting ? (
                     <>
                       <Loader2 className="animate-spin" size={18} />
-                      <span>Skickar...</span>
+                      <span>{tr('Skickar...', 'Sending...')}</span>
                     </>
                   ) : (
                     <>
-                      <span>Skicka förfrågan</span>
+                      <span>{tr('Skicka förfrågan', 'Send enquiry')}</span>
                       <Send size={18} />
                     </>
                   )}
