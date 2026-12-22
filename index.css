@@ -450,6 +450,12 @@ p {
   transform: none;
 }
 
+/* Looping scenes freeze while fully off screen (useSceneInView → `scen-paus`) */
+.scen-paus,
+.scen-paus * {
+  animation-play-state: paused !important;
+}
+
 /* AI-koll scene: progress fills to question 7, two options get tapped,
    the answer types itself (components/AiKoll.tsx) */
 .koll-fyll {

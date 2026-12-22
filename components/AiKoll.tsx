@@ -19,7 +19,7 @@ const q1Selected = new Set([0, 2]); // indexes of the tapped options
 /* ---- Micro-scene: two form steps stacked, answers filling in ------------- */
 
 const KollScene: React.FC = () => {
-  const [ref, visible] = useSceneInView<HTMLDivElement>();
+  const [ref, visible, paused] = useSceneInView<HTMLDivElement>();
   const { lang, tr } = useLang();
   let selectedIndex = 0;
 
@@ -27,7 +27,7 @@ const KollScene: React.FC = () => {
     <div
       ref={ref}
       aria-hidden="true"
-      className={`relative mx-auto h-[330px] w-full max-w-[460px] sm:h-[360px] ${visible ? 'is-visible' : ''}`}
+      className={`relative mx-auto h-[330px] w-full max-w-[460px] sm:h-[360px] ${visible ? 'is-visible' : ''} ${paused ? 'scen-paus' : ''}`}
     >
       {/* Back card: question 1, options get tapped */}
       <div className="absolute left-0 top-0 w-[80%] -rotate-[4deg] rounded-2xl border border-linje bg-yta p-4 shadow-upphojd sm:p-5">

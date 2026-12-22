@@ -14,10 +14,10 @@ const sceneClass = 'relative h-[204px] overflow-hidden rounded-2xl border border
 /* ---- Micro-scene: a site building itself, then going live --------------- */
 
 const WebScene: React.FC = () => {
-  const [ref, visible] = useSceneInView<HTMLDivElement>();
+  const [ref, visible, paused] = useSceneInView<HTMLDivElement>();
   const { tr } = useLang();
   return (
-    <div ref={ref} aria-hidden="true" className={`${sceneClass} ${visible ? 'is-visible' : ''}`}>
+    <div ref={ref} aria-hidden="true" className={`${sceneClass} ${visible ? 'is-visible' : ''} ${paused ? 'scen-paus' : ''}`}>
       <div className="fonster-list">
         <span className="fonster-prick" />
         <span className="fonster-prick" />
@@ -97,7 +97,7 @@ const FlowNode: React.FC<FlowNodeProps> = ({ icon: Icon, label, center }) => (
 );
 
 const AiScene: React.FC = () => {
-  const [ref, visible] = useSceneInView<HTMLDivElement>();
+  const [ref, visible, paused] = useSceneInView<HTMLDivElement>();
   const { tr } = useLang();
   const logRows = [
     tr('Förfrågan sorterad som offert', 'Enquiry sorted as a quote request'),
@@ -105,7 +105,7 @@ const AiScene: React.FC = () => {
     tr('Kontakten sparad i kundregistret', 'Contact saved to the CRM'),
   ];
   return (
-    <div ref={ref} aria-hidden="true" className={`${sceneClass} px-4 py-4 ${visible ? 'is-visible' : ''}`}>
+    <div ref={ref} aria-hidden="true" className={`${sceneClass} px-4 py-4 ${visible ? 'is-visible' : ''} ${paused ? 'scen-paus' : ''}`}>
       <div className="flex items-start gap-3">
         <FlowNode icon={Mail} label={tr('Förfrågan', 'Enquiry')} />
         <div className="flode-spar mt-6"><span className="flode-paket" style={stagger(0)} /></div>
@@ -133,7 +133,7 @@ const AiScene: React.FC = () => {
 /* ---- Micro-scene: a team workshop, questions and answers ----------------- */
 
 const KonsultScene: React.FC = () => {
-  const [ref, visible] = useSceneInView<HTMLDivElement>();
+  const [ref, visible, paused] = useSceneInView<HTMLDivElement>();
   const { tr } = useLang();
   // Illustrative conversation only — no promises or numbers
   const bubbles = [
@@ -142,7 +142,7 @@ const KonsultScene: React.FC = () => {
     { from: 'team', text: tr('Kan alla i teamet göra det sen?', 'Can the whole team do it afterwards?') },
   ];
   return (
-    <div ref={ref} aria-hidden="true" className={`${sceneClass} px-4 py-4 ${visible ? 'is-visible' : ''}`}>
+    <div ref={ref} aria-hidden="true" className={`${sceneClass} px-4 py-4 ${visible ? 'is-visible' : ''} ${paused ? 'scen-paus' : ''}`}>
       <div className="flex items-center justify-between">
         <div className="flex -space-x-2">
           {['bg-accent/80', 'bg-guld/70', 'bg-fg/60', 'bg-accent-ljus/50'].map((bg, i) => (

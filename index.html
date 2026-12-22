@@ -113,10 +113,12 @@
     document.documentElement.style.setProperty('--full-height', window.innerHeight + 'px');
   </script>
   <script>
-    /* VisualViewport scroll compensator for Instagram WebView toolbar hop */
+    /* VisualViewport scroll compensator for Instagram WebView toolbar hop.
+       Instagram's in-app browser only: in Safari/Chrome the address bar collapses
+       and expands while scrolling, and compensating that made normal scrolling jump. */
     (function () {
       if (!window.visualViewport) return;
-      if (!/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) return; /* Mobile only */
+      if (!/Instagram/i.test(navigator.userAgent)) return;
       var last = window.visualViewport.height;
       window.visualViewport.addEventListener('resize', function () {
         /* Skip when virtual keyboard is active (form field focused) */

@@ -151,7 +151,7 @@ const Navbar: React.FC = () => {
     <nav
       className={`fixed top-0 w-full z-50 transition-[background-color,box-shadow,padding,border-color] duration-300 ease-in-out ${
         isScrolled
-          ? 'bg-bas/75 backdrop-blur-xl border-b border-linje py-3'
+          ? 'bg-bas/90 backdrop-blur-md lg:bg-bas/75 lg:backdrop-blur-xl border-b border-linje py-3'
           : 'bg-transparent border-b border-transparent py-5'
       }`}
     >
