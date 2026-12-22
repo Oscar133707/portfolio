@@ -100,6 +100,7 @@
   .foot{color:rgb(var(--c-dump));font-size:12.5px;text-align:center;margin-top:18px}
   .foot a{color:inherit}
   [hidden]{display:none!important}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   /* Hover only on real pointers, so it never sticks after a tap */
   @media (hover:hover){
     .opt:hover{border-color:rgb(var(--c-accent) / .6)}
@@ -126,6 +127,7 @@ const CONFIG = {
   api: "/api/ai-koll",     // mejlar svaren till Oscar via Gmail (api/ai-koll.ts)
   email: "kontakt@oscarjohansson.eu", // reserv om sändningen misslyckas
   whatsapp: "46768084264", // reserv: "Skicka på WhatsApp" (076-808 42 64, utan inledande 0). Tomt = knappen döljs
+  booking: "",             // länk till Oscars bokningsschema i Google Kalender, visas efter att svaren skickats. Tomt = knappen döljs
 };
 /* ===================================================================================== */
 
@@ -135,11 +137,11 @@ const Q = [
    signup:true},
   {id:"comfort", type:"single", col:true, h:"Hur <b>van</b> är du vid AI just nu?", sub:"Inget fel svar. \"Aldrig testat\" är ett bra svar också.",
    opts:["Aldrig testat","Testat, men kändes rörigt","Enkla frågor i en chatt","Använder den på mina egna filer och mitt jobb","Det är en del av mitt jobb, automationer också"]},
-  {id:"devices", type:"multi", h:"Vad <b>jobbar</b> du på?", sub:"Tryck på dem du använder mest.",
+  {id:"devices", type:"multi", h:"Vilken <b>dator och mobil</b> använder du?", sub:"Tryck på dem du använder mest.",
    opts:["Mac (bärbar eller stationär)","Windows-dator","iPhone","Android-mobil","iPad"]},
   {id:"work", type:"multi", h:"Hur ser ditt <b>jobb</b> ut?", sub:"Tryck på alla som passar.",
    opts:["Jag driver eget företag","Jag är anställd","Frilans eller konsult","Investeringar eller styrelsearbete","Jag jobbar med AI eller tech","Fastighets- eller energiprojekt","Event och föreningsliv","Musik eller kreativt arbete","Mellan två saker just nu"],
-   extra:{id:"workNow", label:"Med en mening: vad jobbar du med just nu? (valfritt)", ph:"T.ex. vd på en verkstad med 20 anställda"}},
+   extra:{id:"workNow", label:"Vad gör ni, och hur många är ni? (valfritt)", ph:"T.ex. bilverkstad i Ljungby, 20 anställda"}},
   {id:"time", type:"multi", h:"Vad tar <b>tid</b> som du helst skulle slippa?", sub:"Tryck på alla som stämmer.",
    opts:["Mejl och meddelanden","Admin och pappersarbete","Offerter och anbud","Fakturor och påminnelser om betalning","Rekrytering och introduktion av nyanställda","Hitta filer och dokument","Planering och schema","Inlägg i sociala medier","Rapporter och sammanställningar","Presentationer och protokoll"]},
   {id:"files", type:"multi", h:"Var finns dina <b>filer och ditt jobb</b>?", sub:"Tryck på dem du använder varje vecka.",
@@ -151,7 +153,7 @@ const Q = [
   {id:"source", type:"single", h:"Var <b>hörde du</b> om oss?",
    opts:["LinkedIn","Taekwondon eller en tävling","Från en kompis eller kollega","Ni kontaktade mig","Annat"],
    friend:"Från en kompis eller kollega"},
-  {id:"offer", type:"single", col:true, h:"Vad <b>passar</b> er bäst?", sub:"Vi är båda uttagna till landslaget och tävlar på EM i Italien i april och VM i Paraguay i oktober 2027. Resorna betalar vi själva, så en sponsring går direkt till satsningen.",
+  {id:"offer", type:"single", col:true, h:"Vad <b>passar</b> dig bäst?", sub:"Vi är båda uttagna till landslaget och tävlar på EM i Italien i april och VM i Paraguay i oktober 2027. Resorna betalar vi själva, så en sponsring går direkt till satsningen.",
    opts:["En gratis workshop för upp till 5 personer","Sponsra vår väg till EM och VM 2027, workshopen ingår","Vet inte än, berätta mer"]},
   {id:"ask", type:"text", h:"Något du vill <b>fråga oss</b> innan vi börjar?", sub:"Valfritt. Frågor om data, kostnad, vad som helst.",
    ph:"Skriv här…", last:true},
@@ -168,11 +170,11 @@ const EN = {
     opts:["ChatGPT","Gemini (Google)","Microsoft Copilot","Claude, free plan","Claude Pro (paid)","Claude Max (paid)","Claude, not sure which plan","None yet"]},
   comfort:{h:"How <b>comfortable</b> are you with AI right now?", sub:"No wrong answer. \"Never tried\" is a good answer too.",
     opts:["Never tried","Tried it, but it felt confusing","Simple questions in a chat","I use it on my own files and work","It's part of my job, automations too"]},
-  devices:{h:"What do you <b>work</b> on?", sub:"Tap the ones you use most.",
+  devices:{h:"Which <b>devices</b> do you use?", sub:"Tap the ones you use most.",
     opts:["Mac (laptop or desktop)","Windows computer","iPhone","Android phone","iPad"]},
   work:{h:"What does your <b>work</b> look like?", sub:"Tap all that fit.",
     opts:["I run my own business","I'm employed","Freelance or consulting","Investing or board work","I work in AI or tech","Property or energy projects","Events and community work","Music or creative work","Between things right now"],
-    extraLabel:"In one sentence: what are you working on right now? (optional)", extraPh:"E.g. CEO of a car repair shop with 20 employees"},
+    extraLabel:"What do you do, and how many of you are there? (optional)", extraPh:"E.g. car repair shop, 20 employees"},
   time:{h:"What takes <b>time</b> that you'd rather avoid?", sub:"Tap all that apply.",
     opts:["Email and messages","Admin and paperwork","Quotes and tenders","Invoices and payment reminders","Recruiting and onboarding new hires","Finding files and documents","Planning and scheduling","Social media posts","Reports and summaries","Presentations and minutes"]},
   files:{h:"Where do your <b>files and work</b> live?", sub:"Tap the ones you use every week.",
@@ -200,6 +202,9 @@ const UI = {
     errMulti:"Välj minst ett alternativ.", errSingle:"Välj ett alternativ.", errText:"Skriv några ord, det är det viktigaste svaret.",
     next:"Nästa", send:"Skicka", back:"← Tillbaka", kbd:"eller tryck Enter", kbdText:"eller tryck Ctrl + Enter",
     count:(n,t)=>`Fråga ${n} av ${t}`,
+    oneFrom1:x=>`Du valde ”${x}”. Vilken del av det skulle du helst slippa? Några ord räcker.`,
+    oneFrom:list=>`Du valde ${list}. Vilken av dem skulle du helst slippa? Några ord räcker.`, q:x=>`”${x}”`,
+    oneFromMany:"Du valde flera saker i fråga 5. Vilken av dem skulle du helst slippa? Några ord räcker.", and:"och",
     friend:"Vem tipsade dig?", friendPh:"Namn (valfritt)", other:"Var då?",
     signup:`Har du inget Claude-konto än? Gå till <b>claude.ai</b> och välj "Fortsätt med Google" eller använd din e-post. Gratisplanen räcker för att börja. Inte nu? Helt okej, vi fixar det tillsammans.`,
     mic:"🎙 Prata i stället", micOn:"● Lyssnar… tryck för att sluta",
@@ -207,6 +212,7 @@ const UI = {
     micMiss:"Hörde inte. Försök igen, eller använd mikrofonen på tangentbordet.", micLang:"sv-SE",
     sending:"Skickar…", wait:f=>`Ett ögonblick, <b>${f}</b>`, waitSub:"Vi skickar dina svar.",
     sent:"Skickat ✓", thanks:f=>`Tack, <b>${f}</b>!`, sentSub:"Vi läser dina svar och hör av oss.", change:"← Ändra ett svar",
+    bookSub:"Vill du bestämma en tid direkt? Välj en som passar dig.", book:"Boka en tid", newTab:" (öppnas i ny flik)",
     almost:"Nästan klart", failSub:wa=>`Svaren gick inte att skicka härifrån. Skicka dem ${wa?"med mejl eller WhatsApp":"med mejl"} i stället, det tar en sekund.`,
     byMail:"Skicka med mejl", byWa:"Skicka på WhatsApp", copy:"Kopiera svaren",
     noConfig:"(Mejl och WhatsApp är inte inställda än: kopiera svaren och skicka dem till oss.)",
@@ -223,6 +229,9 @@ const UI = {
     errMulti:"Pick at least one option.", errSingle:"Pick one option.", errText:"Write a few words, it's the most important answer.",
     next:"Next", send:"Send", back:"← Back", kbd:"or press Enter", kbdText:"or press Ctrl + Enter",
     count:(n,t)=>`Question ${n} of ${t}`,
+    oneFrom1:x=>`You picked “${x}”. Which part of it would you most like to stop doing? A few words is enough.`,
+    oneFrom:list=>`You picked ${list}. Which of them would you most like to stop doing? A few words is enough.`, q:x=>`“${x}”`,
+    oneFromMany:"You picked several things in question 5. Which of them would you most like to stop doing? A few words is enough.", and:"and",
     friend:"Who told you about us?", friendPh:"Name (optional)", other:"Where?",
     signup:`No Claude account yet? Go to <b>claude.ai</b> and choose "Continue with Google" or use your email. The free plan is enough to start. Not now? That's fine, we'll sort it out together.`,
     mic:"🎙 Speak instead", micOn:"● Listening… tap to stop",
@@ -230,6 +239,7 @@ const UI = {
     micMiss:"Didn't catch that. Try again, or use the microphone on your keyboard.", micLang:"en-US",
     sending:"Sending…", wait:f=>`One moment, <b>${f}</b>`, waitSub:"We're sending your answers.",
     sent:"Sent ✓", thanks:f=>`Thanks, <b>${f}</b>!`, sentSub:"We'll read your answers and get back to you.", change:"← Change an answer",
+    bookSub:"Want to set a time right away? Pick one that suits you.", book:"Book a time", newTab:" (opens in a new tab)",
     almost:"Almost done", failSub:wa=>`Your answers couldn't be sent from here. Send them ${wa?"by email or WhatsApp":"by email"} instead, it only takes a second.`,
     byMail:"Send by email", byWa:"Send on WhatsApp", copy:"Copy answers",
     noConfig:"(Email and WhatsApp aren't set up yet: copy your answers and send them to us.)",
@@ -282,7 +292,13 @@ function wireMic(){
       if(b._rec){b._rec.stop();return;}
       const r=new SR(); r.lang=t("micLang"); r.interimResults=false; b._rec=r;
       b.classList.add("on"); b.textContent=t("micOn");
-      r.onresult=e=>{const tr=[...e.results].map(x=>x[0].transcript).join(" ");el.value=(el.value?el.value+" ":"")+tr;};
+      // Some browsers (Android, iOS) send every partial phrase as its own result ("Yeah", "Yeah I", "Yeah I run"…).
+      // Keep only the longest version of each phrase, and rebuild the field from what was there before, never append.
+      const base=el.value.trim();
+      r.onresult=e=>{const parts=[];for(const res of e.results){const s=res[0].transcript.trim(); if(!s) continue;
+        const last=parts[parts.length-1]||"", a=s.toLowerCase(), b=last.toLowerCase();
+        if(last && a.startsWith(b)) parts[parts.length-1]=s; else if(!(last && b.startsWith(a))) parts.push(s);}
+        el.value=[base,parts.join(" ")].filter(Boolean).join(" ");};
       r.onerror=e=>{b.textContent = e.error==="not-allowed" ? t("micBlocked") : t("micMiss");};
       r.onend=()=>{b._rec=null;b.classList.remove("on");if(b.textContent.startsWith("●"))b.textContent=t("mic");el.focus();};
       r.start();
@@ -323,9 +339,21 @@ function submitAbout(){
   go(0);
 }
 
+// Question 7 picks up what was chosen in question 5, so it reads as a follow-up, not a repeat
+function oneSub(){
+  const tq=Q.find(x=>x.id==="time"), picked=(A.time||[]);
+  if(!picked.length) return "";
+  if(picked.length>3) return t("oneFromMany");
+  const names=picked.map(o=>{const i=tq.opts.indexOf(o); const l=i<0?o:optLabel(tq,i); return l.charAt(0).toLowerCase()+l.slice(1);});
+  if(names.length===1) return t("oneFrom1")(names[0]);
+  // Quoted, since the options themselves contain "och"/"and"
+  const qs=names.map(t("q"));
+  return t("oneFrom")(qs.slice(0,-1).join(", ")+` ${t("and")} `+qs[qs.length-1]);
+}
+
 function renderQ(q){
   const sel = A[q.id] || (q.type==="multi"?[]:"");
-  const h = qText(q,"h"), sub = qText(q,"sub");
+  const h = qText(q,"h"), sub = q.id==="one" ? oneSub() || qText(q,"sub") : qText(q,"sub");
   let body="";
   if(q.type==="text"){
     body = `<textarea id="f-${q.id}" placeholder="${esc(qText(q,"ph")||"")}">${esc(sel)}</textarea>${micButton("f-"+q.id)}`;
@@ -400,7 +428,7 @@ function summary(){
     let v=A[q.id]; if(Array.isArray(v)) v=v.join(", ");
     if(q.id==="source"){ if(A.friend && v===q.friend) v+=` (${A.friend})`; if(A.sourceOther && v==="Annat") v+=`: ${A.sourceOther}`; }
     lines.push(`${i+1}. ${q.h.replace(/<[^>]+>/g,"")}`, `   ${v||"–"}`);
-    if(q.extra && A[q.extra.id]) lines.push(`   Just nu: ${A[q.extra.id]}`);
+    if(q.extra && A[q.extra.id]) lines.push(`   Om verksamheten: ${A[q.extra.id]}`);
   });
   return lines.filter((l,i)=>l!==""||i===5).join("\n");
 }
@@ -424,6 +452,8 @@ function renderSent(first){
     <span class="pill">${t("sent")}</span>
     <h1>${t("thanks")(first)}</h1>
     <p class="sub">${t("sentSub")}</p>
+    ${CONFIG.booking?`<p class="sub">${t("bookSub")}</p>
+    <div class="done-actions"><a class="btn" href="${esc(CONFIG.booking)}" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">${t("book")}<span class="sr-only">${t("newTab")}</span></a></div>`:""}
     <div class="nav"><button class="back" id="back" type="button">${t("change")}</button></div>`;
   document.getElementById("back").onclick=()=>go(Q.length-1);
 }
