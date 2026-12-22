@@ -46,7 +46,13 @@
   main{width:100%;max-width:620px}
   .brand{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;font-size:14px}
   .brand a{color:rgb(var(--c-fg));text-decoration:none;font-weight:800;font-size:17px;letter-spacing:-.025em}
-  .brand span{color:rgb(var(--c-dump))}
+  .brand-r{display:flex;align-items:center;gap:14px}
+  .brand-r .tag{color:rgb(var(--c-dump))}
+  .lang{display:flex;align-items:center;gap:2px;font-size:13px;font-weight:600;letter-spacing:.02em;color:rgb(var(--c-dump-svag))}
+  .lang button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;min-width:32px;padding:0 4px;border-radius:8px}
+  .lang button[aria-pressed=true]{color:rgb(var(--c-accent-ljus))}
+  .lang .sep{color:rgb(var(--c-linje))}
+  @media (max-width:420px){.brand-r .tag{display:none}}
   .top{display:flex;align-items:center;gap:12px;margin-bottom:14px;color:rgb(var(--c-dump));font-size:14px;font-variant-numeric:tabular-nums}
   .bar{flex:1;height:6px;border-radius:9px;background:rgb(var(--c-bas-djup));overflow:hidden}
   .barFill{height:100%;width:0;border-radius:inherit;background:rgb(var(--c-accent));transition:width .45s var(--ease-mjuk)}
@@ -97,6 +103,7 @@
     .btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgb(255 255 255 / .22),0 14px 32px -10px rgb(var(--c-accent) / .7)}
     .btn.ghost:hover{background:#fff;border-color:rgb(var(--c-dump-svag) / .5);box-shadow:none}
     .back:hover{color:rgb(var(--c-fg))}
+    .lang button:hover{color:rgb(var(--c-fg))}
   }
   @media (max-width:480px){.card{padding:26px 20px 24px}}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -104,7 +111,7 @@
 </head>
 <body>
 <main>
-  <div class="brand"><a href="/">Oscar Johansson</a><span>AI-workshops med Claude</span></div>
+  <div class="brand"><a href="/">Oscar Johansson</a><div class="brand-r"><span class="tag" id="tagline">AI-workshops med Claude</span><div class="lang" role="group" aria-label="Språk / Language"><button type="button" data-lang="sv" aria-pressed="true" lang="sv">SV</button><span class="sep" aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button></div></div></div>
   <div class="top" id="top" hidden><div class="bar"><div class="barFill" id="barFill"></div></div><span id="count"></span></div>
   <section class="card" id="card" aria-live="polite"></section>
   <p class="foot">Oscar Johansson &amp; Sixten Hultbäck · <a href="https://oscarjohansson.eu/">oscarjohansson.eu</a></p>
@@ -147,35 +154,133 @@ const Q = [
    ph:"Skriv här…", last:true},
 ];
 
+/* ===================== Språk / Language =====================
+   Svaren sparas alltid med de svenska texterna i Q (logiken och mejlet till
+   Oscar är på svenska). EN översätter bara det som visas. ?lang=en i länken
+   öppnar formuläret på engelska; valet sparas i localStorage.
+   ============================================================ */
+const EN = {
+  ai:{h:"Which <b>AI</b> do you use?", sub:"Tap all that apply, including which Claude plan you have.",
+    opts:["ChatGPT","Gemini (Google)","Microsoft Copilot","Claude, free plan","Claude Pro (paid)","Claude Max (paid)","Claude, not sure which plan","None yet"]},
+  comfort:{h:"How <b>comfortable</b> are you with AI right now?", sub:"No wrong answer. \"Never tried\" is a good answer too.",
+    opts:["Never tried","Tried it, but it felt confusing","Simple questions in a chat","I use it on my own files and work","It's part of my job, automations too"]},
+  devices:{h:"What do you <b>work</b> on?", sub:"Tap the ones you use most.",
+    opts:["Mac (laptop or desktop)","Windows computer","iPhone","Android phone","iPad"]},
+  work:{h:"What does your <b>work</b> look like?", sub:"Tap all that fit.",
+    opts:["I run my own business","I'm employed","Freelance or consulting","Investing or board work","I work in AI or tech","Property or energy projects","Events and community work","Music or creative work","Between things right now"],
+    extraLabel:"In one sentence: what are you working on right now? (optional)", extraPh:"E.g. CEO of a car repair shop with 20 employees"},
+  time:{h:"What takes <b>time</b> that you'd rather avoid?", sub:"Tap all that apply.",
+    opts:["Email and messages","Admin and paperwork","Quotes and tenders","Invoices and payment reminders","Recruiting and onboarding new hires","Finding files and documents","Planning and scheduling","Social media posts","Reports and summaries","Presentations and minutes"]},
+  files:{h:"Where do your <b>files and work</b> live?", sub:"Tap the ones you use every week.",
+    opts:["Folders on my computer","Google Drive","Gmail","Outlook","OneDrive or SharePoint","Dropbox","iCloud","Excel or Google Sheets","Visma or Fortnox","Notion","Teams, Slack or WhatsApp","Everywhere, honestly"]},
+  one:{h:"Which task would you most like to <b>stop</b> doing yourself?", sub:"This is the most important answer. A few words is enough.",
+    ph:"E.g. answering quote requests, doing the monthly report, writing job ads…"},
+  goal:{h:"In a few months, what do you want to <b>be able to do</b>?",
+    opts:["Use the chat well for everyday things","Let Claude work in my files and folders for me","Build small tools that handle parts of my job","Not sure yet, show me what's possible"]},
+  source:{h:"Where did you <b>hear</b> about us?",
+    opts:["LinkedIn","Taekwondo or a competition","From a friend or colleague","You contacted me","Other"]},
+  offer:{h:"What <b>suits</b> you best?", sub:"We've both been selected for the Swedish national team and compete at the European Championships in Italy in April and the World Championships in Paraguay in October 2027. We pay for the trips ourselves, so a sponsorship goes straight to our training and competing.",
+    opts:["A free workshop for up to 5 people","Sponsor our road to the 2027 European and World Championships, workshop included","Not sure yet, tell me more"]},
+  ask:{h:"Anything you want to <b>ask us</b> before we start?", sub:"Optional. Questions about data, cost, anything.", ph:"Write here…"},
+};
+
+const UI = {
+  sv:{
+    title:"Gratis AI-koll: 11 snabba frågor, cirka 2 minuter", tagline:"AI-workshops med Claude",
+    pill:"Gratis AI-koll", aboutH:"Först,<br><b>om dig</b>", aboutSub:"Så vi vet vem du är inför workshopen. 11 snabba frågor, cirka 2 minuter.",
+    name:"Namn", namePh:"För- och efternamn", company:"Företag (om du har ett)", optional:"Valfritt",
+    phone:"Telefon", phonePh:"070-123 45 67", email:"E-post", emailPh:"du@exempel.se",
+    privacy:"Bara för workshopen och för att höra av oss. Delas aldrig med någon.",
+    errName:"Skriv ditt för- och efternamn.", errPhone:"Lägg till ett telefonnummer vi kan nå dig på.",
+    errEmail:"E-postadressen ser inte rätt ut. Kolla den en gång till.",
+    errMulti:"Välj minst ett alternativ.", errSingle:"Välj ett alternativ.", errText:"Skriv några ord, det är det viktigaste svaret.",
+    next:"Nästa", send:"Skicka", back:"← Tillbaka", kbd:"eller tryck Enter", kbdText:"eller tryck Ctrl + Enter",
+    count:(n,t)=>`Fråga ${n} av ${t}`,
+    friend:"Vem tipsade dig?", friendPh:"Namn (valfritt)", other:"Var då?",
+    signup:`Har du inget Claude-konto än? Gå till <b>claude.ai</b> och välj "Fortsätt med Google" eller använd din e-post. Gratisplanen räcker för att börja. Inte nu? Helt okej, vi fixar det tillsammans.`,
+    mic:"🎙 Prata i stället", micOn:"● Lyssnar… tryck för att sluta",
+    micBlocked:"Mikrofonen är blockerad. Tillåt den i webbläsaren, eller använd mikrofonen på tangentbordet.",
+    micMiss:"Hörde inte. Försök igen, eller använd mikrofonen på tangentbordet.", micLang:"sv-SE",
+    sending:"Skickar…", wait:f=>`Ett ögonblick, <b>${f}</b>`, waitSub:"Vi skickar dina svar.",
+    sent:"Skickat ✓", thanks:f=>`Tack, <b>${f}</b>!`, sentSub:"Vi läser dina svar och hör av oss.", change:"← Ändra ett svar",
+    almost:"Nästan klart", failSub:wa=>`Svaren gick inte att skicka härifrån. Skicka dem ${wa?"med mejl eller WhatsApp":"med mejl"} i stället, det tar en sekund.`,
+    byMail:"Skicka med mejl", byWa:"Skicka på WhatsApp", copy:"Kopiera svaren",
+    noConfig:"(Mejl och WhatsApp är inte inställda än: kopiera svaren och skicka dem till oss.)",
+    copied:"Kopierat. Klistra in det i ett meddelande till oss.", copyFail:"Kunde inte kopiera automatiskt. Markera texten och kopiera med Ctrl+C (⌘C på Mac).",
+  },
+  en:{
+    title:"Free AI check: 11 quick questions, about 2 minutes", tagline:"AI workshops with Claude",
+    pill:"Free AI check", aboutH:"First,<br><b>about you</b>", aboutSub:"So we know who you are before the workshop. 11 quick questions, about 2 minutes.",
+    name:"Name", namePh:"First and last name", company:"Company (if you have one)", optional:"Optional",
+    phone:"Phone", phonePh:"+46 70 123 45 67", email:"Email", emailPh:"you@example.com",
+    privacy:"Only for the workshop and to get in touch. Never shared with anyone.",
+    errName:"Please enter your first and last name.", errPhone:"Add a phone number we can reach you on.",
+    errEmail:"That email address doesn't look right. Please check it again.",
+    errMulti:"Pick at least one option.", errSingle:"Pick one option.", errText:"Write a few words, it's the most important answer.",
+    next:"Next", send:"Send", back:"← Back", kbd:"or press Enter", kbdText:"or press Ctrl + Enter",
+    count:(n,t)=>`Question ${n} of ${t}`,
+    friend:"Who told you about us?", friendPh:"Name (optional)", other:"Where?",
+    signup:`No Claude account yet? Go to <b>claude.ai</b> and choose "Continue with Google" or use your email. The free plan is enough to start. Not now? That's fine, we'll sort it out together.`,
+    mic:"🎙 Speak instead", micOn:"● Listening… tap to stop",
+    micBlocked:"The microphone is blocked. Allow it in your browser, or use the microphone on your keyboard.",
+    micMiss:"Didn't catch that. Try again, or use the microphone on your keyboard.", micLang:"en-US",
+    sending:"Sending…", wait:f=>`One moment, <b>${f}</b>`, waitSub:"We're sending your answers.",
+    sent:"Sent ✓", thanks:f=>`Thanks, <b>${f}</b>!`, sentSub:"We'll read your answers and get back to you.", change:"← Change an answer",
+    almost:"Almost done", failSub:wa=>`Your answers couldn't be sent from here. Send them ${wa?"by email or WhatsApp":"by email"} instead, it only takes a second.`,
+    byMail:"Send by email", byWa:"Send on WhatsApp", copy:"Copy answers",
+    noConfig:"(Email and WhatsApp aren't set up yet: copy your answers and send them to us.)",
+    copied:"Copied. Paste it into a message to us.", copyFail:"Couldn't copy automatically. Select the text and copy it with Ctrl+C (⌘C on Mac).",
+  },
+};
+
+let LANG = (()=>{
+  const fromUrl = new URLSearchParams(location.search).get("lang");
+  if(fromUrl==="en"||fromUrl==="sv") return fromUrl;
+  try{ const saved=localStorage.getItem("ai-koll-lang"); if(saved==="en"||saved==="sv") return saved; }catch{}
+  return "sv";
+})();
+const t = k => UI[LANG][k];
+// Display text for a question: Swedish from Q, English from EN
+const qText = (q,k) => LANG==="en" && EN[q.id] && EN[q.id][k]!==undefined ? EN[q.id][k] : q[k];
+const optLabel = (q,i) => LANG==="en" && EN[q.id]?.opts ? EN[q.id].opts[i] : q.opts[i];
+
 const A = {name:"",phone:"",email:"",company:""};
 let step = -1; // -1 = om dig, 0..n-1 = frågor, n = klart
 const card = document.getElementById("card");
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const firstName = () => esc(A.name.split(" ")[0]);
+
+function applyLangChrome(){
+  document.documentElement.lang = LANG;
+  document.title = t("title");
+  document.getElementById("tagline").textContent = t("tagline");
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.lang===LANG));
+}
 
 function progress(){
   const top=document.getElementById("top");
   top.hidden = step<0 || step>=Q.length;
   if(step>=0 && step<Q.length){
     document.getElementById("barFill").style.width = ((step+1)/Q.length*100)+"%";
-    document.getElementById("count").textContent = `Fråga ${step+1} av ${Q.length}`;
+    document.getElementById("count").textContent = t("count")(step+1, Q.length);
   }
 }
 
 function micButton(targetId){
   if(!SR) return "";
-  return `<button type="button" class="mic" data-mic="${targetId}">🎙 Prata i stället</button>`;
+  return `<button type="button" class="mic" data-mic="${targetId}">${t("mic")}</button>`;
 }
 function wireMic(){
   card.querySelectorAll("[data-mic]").forEach(b=>{
     b.onclick=()=>{
       const el=document.getElementById(b.dataset.mic);
       if(b._rec){b._rec.stop();return;}
-      const r=new SR(); r.lang="sv-SE"; r.interimResults=false; b._rec=r;
-      b.classList.add("on"); b.textContent="● Lyssnar… tryck för att sluta";
-      r.onresult=e=>{const t=[...e.results].map(x=>x[0].transcript).join(" ");el.value=(el.value?el.value+" ":"")+t;};
-      r.onerror=e=>{b.textContent = e.error==="not-allowed" ? "Mikrofonen är blockerad. Tillåt den i webbläsaren, eller använd mikrofonen på tangentbordet." : "Hörde inte. Försök igen, eller använd mikrofonen på tangentbordet.";};
-      r.onend=()=>{b._rec=null;b.classList.remove("on");if(b.textContent.startsWith("●"))b.textContent="🎙 Prata i stället";el.focus();};
+      const r=new SR(); r.lang=t("micLang"); r.interimResults=false; b._rec=r;
+      b.classList.add("on"); b.textContent=t("micOn");
+      r.onresult=e=>{const tr=[...e.results].map(x=>x[0].transcript).join(" ");el.value=(el.value?el.value+" ":"")+tr;};
+      r.onerror=e=>{b.textContent = e.error==="not-allowed" ? t("micBlocked") : t("micMiss");};
+      r.onend=()=>{b._rec=null;b.classList.remove("on");if(b.textContent.startsWith("●"))b.textContent=t("mic");el.focus();};
       r.start();
     };
   });
@@ -183,58 +288,65 @@ function wireMic(){
 
 function renderAbout(){
   card.innerHTML = `
-    <span class="pill">Gratis AI-koll</span>
-    <h1>Först,<br><b>om dig</b></h1>
-    <p class="sub">Så vi vet vem du är inför workshopen. 11 snabba frågor, cirka 2 minuter.</p>
-    <label class="lbl" for="f-name">Namn</label>
-    <input id="f-name" type="text" autocomplete="name" placeholder="För- och efternamn" value="${esc(A.name)}">
-    <label class="lbl" for="f-company">Företag (om du har ett)</label>
-    <input id="f-company" type="text" autocomplete="organization" placeholder="Valfritt" value="${esc(A.company)}">
-    <label class="lbl" for="f-phone">Telefon</label>
-    <input id="f-phone" type="tel" autocomplete="tel" placeholder="070-123 45 67" value="${esc(A.phone)}">
-    <label class="lbl" for="f-email">E-post</label>
-    <input id="f-email" type="email" autocomplete="email" placeholder="du@exempel.se" value="${esc(A.email)}">
+    <span class="pill">${t("pill")}</span>
+    <h1>${t("aboutH")}</h1>
+    <p class="sub">${t("aboutSub")}</p>
+    <label class="lbl" for="f-name">${t("name")}</label>
+    <input id="f-name" type="text" autocomplete="name" placeholder="${esc(t("namePh"))}" value="${esc(A.name)}">
+    <label class="lbl" for="f-company">${t("company")}</label>
+    <input id="f-company" type="text" autocomplete="organization" placeholder="${esc(t("optional"))}" value="${esc(A.company)}">
+    <label class="lbl" for="f-phone">${t("phone")}</label>
+    <input id="f-phone" type="tel" autocomplete="tel" placeholder="${esc(t("phonePh"))}" value="${esc(A.phone)}">
+    <label class="lbl" for="f-email">${t("email")}</label>
+    <input id="f-email" type="email" autocomplete="email" placeholder="${esc(t("emailPh"))}" value="${esc(A.email)}">
     <input class="hp" id="f-bot" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="error" id="err"></div>
-    <div class="nav"><button class="btn" id="next">Nästa</button><span class="kbd">eller tryck Enter</span></div>
-    <p class="privacy">Bara för workshopen och för att höra av oss. Delas aldrig med någon.</p>`;
+    <div class="nav"><button class="btn" id="next">${t("next")}</button><span class="kbd">${t("kbd")}</span></div>
+    <p class="privacy">${t("privacy")}</p>`;
   document.getElementById("f-name").focus();
   document.getElementById("next").onclick = submitAbout;
 }
-function submitAbout(){
+function readAbout(){
   const v=id=>document.getElementById(id).value.trim();
   A.bot=v("f-bot"); A.name=v("f-name"); A.company=v("f-company"); A.phone=v("f-phone"); A.email=v("f-email");
+}
+function submitAbout(){
+  readAbout();
   const err=document.getElementById("err");
-  if(A.name.split(/\s+/).length<2) return err.textContent="Skriv ditt för- och efternamn.";
-  if(A.phone.replace(/\D/g,"").length<7) return err.textContent="Lägg till ett telefonnummer vi kan nå dig på.";
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(A.email)) return err.textContent="E-postadressen ser inte rätt ut. Kolla den en gång till.";
+  if(A.name.split(/\s+/).length<2) return err.textContent=t("errName");
+  if(A.phone.replace(/\D/g,"").length<7) return err.textContent=t("errPhone");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(A.email)) return err.textContent=t("errEmail");
   go(0);
 }
 
 function renderQ(q){
   const sel = A[q.id] || (q.type==="multi"?[]:"");
+  const h = qText(q,"h"), sub = qText(q,"sub");
   let body="";
   if(q.type==="text"){
-    body = `<textarea id="f-${q.id}" placeholder="${esc(q.ph||"")}">${esc(sel)}</textarea>${micButton("f-"+q.id)}`;
+    body = `<textarea id="f-${q.id}" placeholder="${esc(qText(q,"ph")||"")}">${esc(sel)}</textarea>${micButton("f-"+q.id)}`;
   } else {
-    body = `<div class="opts ${q.col?"col":""}" role="group" aria-label="${esc(q.h.replace(/<[^>]+>/g,""))}">` +
+    body = `<div class="opts ${q.col?"col":""}" role="group" aria-label="${esc(h.replace(/<[^>]+>/g,""))}">` +
       q.opts.map((o,i)=>{
         const on = q.type==="multi" ? sel.includes(o) : sel===o;
-        return `<button type="button" class="opt" aria-pressed="${on}" data-o="${esc(o)}">${q.col?`<span class="k">${i+1}</span>`:""}${esc(o)}</button>`;
+        return `<button type="button" class="opt" aria-pressed="${on}" data-o="${esc(o)}">${q.col?`<span class="k">${i+1}</span>`:""}${esc(optLabel(q,i))}</button>`;
       }).join("") + `</div>`;
-    if(q.extra) body += `<label class="lbl" for="f-${q.extra.id}">${esc(q.extra.label)}</label><input id="f-${q.extra.id}" type="text" placeholder="${esc(q.extra.ph)}" value="${esc(A[q.extra.id]||"")}">${micButton("f-"+q.extra.id)}`;
-    if(q.friend) body += `<div id="friendBox" ${sel===q.friend?"":"hidden"}><label class="lbl" for="f-friend">Vem tipsade dig?</label><input id="f-friend" type="text" placeholder="Namn (valfritt)" value="${esc(A.friend||"")}"></div>`;
-    if(q.id==="source") body += `<div id="otherBox" ${sel==="Annat"?"":"hidden"}><label class="lbl" for="f-other">Var då?</label><input id="f-other" type="text" placeholder="Valfritt" value="${esc(A.sourceOther||"")}"></div>`;
-    if(q.signup) body += `<div class="note" id="signup" hidden>Har du inget Claude-konto än? Gå till <b>claude.ai</b> och välj "Fortsätt med Google" eller använd din e-post. Gratisplanen räcker för att börja. Inte nu? Helt okej, vi fixar det tillsammans.</div>`;
+    if(q.extra){
+      const label = LANG==="en" ? EN[q.id].extraLabel : q.extra.label, ph = LANG==="en" ? EN[q.id].extraPh : q.extra.ph;
+      body += `<label class="lbl" for="f-${q.extra.id}">${esc(label)}</label><input id="f-${q.extra.id}" type="text" placeholder="${esc(ph)}" value="${esc(A[q.extra.id]||"")}">${micButton("f-"+q.extra.id)}`;
+    }
+    if(q.friend) body += `<div id="friendBox" ${sel===q.friend?"":"hidden"}><label class="lbl" for="f-friend">${t("friend")}</label><input id="f-friend" type="text" placeholder="${esc(t("friendPh"))}" value="${esc(A.friend||"")}"></div>`;
+    if(q.id==="source") body += `<div id="otherBox" ${sel==="Annat"?"":"hidden"}><label class="lbl" for="f-other">${t("other")}</label><input id="f-other" type="text" placeholder="${esc(t("optional"))}" value="${esc(A.sourceOther||"")}"></div>`;
+    if(q.signup) body += `<div class="note" id="signup" hidden>${t("signup")}</div>`;
   }
   card.innerHTML = `
-    <h2>${q.h}</h2>${q.sub?`<p class="sub">${esc(q.sub)}</p>`:""}
+    <h2>${h}</h2>${sub?`<p class="sub">${esc(sub)}</p>`:""}
     ${body}
     <div class="error" id="err"></div>
     <div class="nav">
-      <button class="btn" id="next">${q.last?"Skicka":"Nästa"}</button>
-      <span class="kbd">${q.type==="text"?"eller tryck Ctrl + Enter":"eller tryck Enter"}</span>
-      <button class="back" id="back" type="button">← Tillbaka</button>
+      <button class="btn" id="next">${q.last?t("send"):t("next")}</button>
+      <span class="kbd">${q.type==="text"?t("kbdText"):t("kbd")}</span>
+      <button class="back" id="back" type="button">${t("back")}</button>
     </div>`;
   card.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
     const o=b.dataset.o;
@@ -257,50 +369,58 @@ function renderQ(q){
   const first=card.querySelector("textarea,.opt"); if(first) first.focus();
   wireMic();
 }
+// Keeps typed (not yet submitted) text when the language is switched mid-question
+function readQ(q){
+  const val=id=>{const el=document.getElementById(id); return el?el.value.trim():undefined;};
+  if(q.type==="text"){ const v=val("f-"+q.id); if(v!==undefined) A[q.id]=v; return; }
+  if(q.extra){ const v=val("f-"+q.extra.id); if(v!==undefined) A[q.extra.id]=v; }
+  if(q.friend){ const v=val("f-friend"); if(v!==undefined) A.friend=v; }
+  if(q.id==="source"){ const v=val("f-other"); if(v!==undefined) A.sourceOther=v; }
+}
 function submitQ(q){
   const err=document.getElementById("err");
+  readQ(q);
   if(q.type==="text"){
-    A[q.id]=document.getElementById("f-"+q.id).value.trim();
-    if(q.required && !A[q.id]) return err.textContent="Skriv några ord, det är det viktigaste svaret.";
+    if(q.required && !A[q.id]) return err.textContent=t("errText");
   } else {
-    if(q.extra) A[q.extra.id]=document.getElementById("f-"+q.extra.id).value.trim();
-    if(q.friend) A.friend=document.getElementById("f-friend").value.trim();
-    if(q.id==="source") A.sourceOther=document.getElementById("f-other").value.trim();
     const v=A[q.id];
-    if(!v || (Array.isArray(v)&&!v.length)) return err.textContent = q.type==="multi"?"Välj minst ett alternativ.":"Välj ett alternativ.";
+    if(!v || (Array.isArray(v)&&!v.length)) return err.textContent = q.type==="multi"?t("errMulti"):t("errSingle");
   }
   go(step+1);
 }
 
+// The email to Oscar is always in Swedish, whatever language the form was filled in
 function summary(){
-  const lines=[`AI-koll från ${A.name}`, A.company?`Företag: ${A.company}`:"", `Telefon: ${A.phone}`, `E-post: ${A.email}`, ""];
+  const lines=[`AI-koll från ${A.name}`, A.company?`Företag: ${A.company}`:"", `Telefon: ${A.phone}`, `E-post: ${A.email}`, LANG==="en"?"Språk: engelska (svara på engelska)":"", ""];
   Q.forEach((q,i)=>{
     let v=A[q.id]; if(Array.isArray(v)) v=v.join(", ");
     if(q.id==="source"){ if(A.friend && v===q.friend) v+=` (${A.friend})`; if(A.sourceOther && v==="Annat") v+=`: ${A.sourceOther}`; }
     lines.push(`${i+1}. ${q.h.replace(/<[^>]+>/g,"")}`, `   ${v||"–"}`);
     if(q.extra && A[q.extra.id]) lines.push(`   Just nu: ${A[q.extra.id]}`);
   });
-  return lines.filter((l,i)=>l!==""||i===4).join("\n");
+  return lines.filter((l,i)=>l!==""||i===5).join("\n");
 }
 
-let sentText = null;
+let sentText = null, failedText = null, sending = false;
 async function renderDone(){
-  const text=summary(), first=esc(A.name.split(" ")[0]);
+  const text=summary(), first=firstName();
   if(sentText===text) return renderSent(first);
-  card.innerHTML = `<span class="pill">Skickar…</span><h1>Ett ögonblick, <b>${first}</b></h1><p class="sub">Vi skickar dina svar.</p>`;
+  sending = true; failedText = null;
+  card.innerHTML = `<span class="pill">${t("sending")}</span><h1>${t("wait")(first)}</h1><p class="sub">${t("waitSub")}</p>`;
   try{
     const r = await fetch(CONFIG.api,{method:"POST",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({name:A.name,email:A.email,company:A.company,text,botcheck:A.bot||""})});
     if(!r.ok) throw new Error(r.status);
     sentText=text; renderSent(first);
-  }catch(e){ renderFallback(text, first); }
+  }catch(e){ failedText=text; renderFallback(text, first); }
+  finally{ sending = false; }
 }
 function renderSent(first){
   card.innerHTML = `
-    <span class="pill">Skickat ✓</span>
-    <h1>Tack, <b>${first}</b>!</h1>
-    <p class="sub">Vi läser dina svar och hör av oss.</p>
-    <div class="nav"><button class="back" id="back" type="button">← Ändra ett svar</button></div>`;
+    <span class="pill">${t("sent")}</span>
+    <h1>${t("thanks")(first)}</h1>
+    <p class="sub">${t("sentSub")}</p>
+    <div class="nav"><button class="back" id="back" type="button">${t("change")}</button></div>`;
   document.getElementById("back").onclick=()=>go(Q.length-1);
 }
 function renderFallback(text, first){
@@ -308,20 +428,20 @@ function renderFallback(text, first){
   const mail = CONFIG.email ? `mailto:${CONFIG.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(text)}` : "";
   const wa = CONFIG.whatsapp ? `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}` : "";
   card.innerHTML = `
-    <span class="pill">Nästan klart</span>
-    <h1>Tack, <b>${first}</b>!</h1>
-    <p class="sub">Svaren gick inte att skicka härifrån. Skicka dem ${wa?"med mejl eller WhatsApp":"med mejl"} i stället, det tar en sekund.</p>
+    <span class="pill">${t("almost")}</span>
+    <h1>${t("thanks")(first)}</h1>
+    <p class="sub">${t("failSub")(wa)}</p>
     <div class="done-actions">
-      ${mail?`<a class="btn" href="${mail}" style="text-align:center;text-decoration:none">Skicka med mejl</a>`:""}
-      ${wa?`<a class="btn ghost" href="${wa}" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Skicka på WhatsApp</a>`:""}
-      <button class="btn ghost" id="copy">Kopiera svaren</button>
+      ${mail?`<a class="btn" href="${mail}" style="text-align:center;text-decoration:none">${t("byMail")}</a>`:""}
+      ${wa?`<a class="btn ghost" href="${wa}" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">${t("byWa")}</a>`:""}
+      <button class="btn ghost" id="copy">${t("copy")}</button>
     </div>
-    <div class="status" id="status">${(!mail&&!wa)?"(Mejl och WhatsApp är inte inställda än: kopiera svaren och skicka dem till oss.)":""}</div>
-    <div class="nav"><button class="back" id="back" type="button">← Ändra ett svar</button></div>`;
+    <div class="status" id="status">${(!mail&&!wa)?t("noConfig"):""}</div>
+    <div class="nav"><button class="back" id="back" type="button">${t("change")}</button></div>`;
   document.getElementById("copy").onclick=async()=>{
     const s=document.getElementById("status");
-    try{ await navigator.clipboard.writeText(text); s.textContent="Kopierat. Klistra in det i ett meddelande till oss."; }
-    catch{ s.textContent="Kunde inte kopiera automatiskt. Markera texten och kopiera med Ctrl+C (⌘C på Mac)."; }
+    try{ await navigator.clipboard.writeText(text); s.textContent=t("copied"); }
+    catch{ s.textContent=t("copyFail"); }
   };
   document.getElementById("back").onclick=()=>go(Q.length-1);
 }
@@ -333,12 +453,29 @@ function go(n){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
+// Switch language in place: keep what was typed, never re-send from the done screen
+function setLang(l){
+  if(l===LANG) return;
+  if(step<0) readAbout(); else if(step<Q.length) readQ(Q[step]);
+  LANG=l;
+  try{ localStorage.setItem("ai-koll-lang", l); }catch{}
+  const url=new URL(location.href); url.searchParams.set("lang", l); history.replaceState(null,"",url);
+  applyLangChrome(); progress();
+  if(step<0) renderAbout();
+  else if(step<Q.length) renderQ(Q[step]);
+  else if(sending) return;
+  else if(failedText) renderFallback(failedText, firstName());
+  else renderSent(firstName());
+}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+
 document.addEventListener("keydown",e=>{
   if(e.key!=="Enter" || step>=Q.length) return;
   const inText = e.target.tagName==="TEXTAREA";
   if(inText && !(e.ctrlKey||e.metaKey)) return;
   if(e.target.classList && e.target.classList.contains("opt")) return; // Enter på ett alternativ väljer det
   if(e.target.classList && e.target.classList.contains("mic")) return;
+  if(e.target.closest && e.target.closest(".lang")) return;
   e.preventDefault(); document.getElementById("next")?.click();
 });
 document.addEventListener("keydown",e=>{
@@ -347,6 +484,7 @@ document.addEventListener("keydown",e=>{
   const i=parseInt(e.key,10)-1; const b=card.querySelectorAll(".opt")[i]; if(b) b.click();
 });
 
+applyLangChrome();
 go(-1);
 </script>
 </body>

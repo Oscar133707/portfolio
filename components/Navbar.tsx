@@ -1,16 +1,18 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { Menu, X, Code2, User, Briefcase, Wrench, Workflow, Calendar, Mail } from 'lucide-react';
+import { Menu, X, Code2, User, Briefcase, Wrench, Workflow, Calendar, Mail, ClipboardCheck } from 'lucide-react';
 
+// Same order as the sections in App.tsx
 const navLinks = [
-  { name: 'Om Mig', href: '#about', icon: User },
+  { name: 'AI-koll', href: '#ai-koll', icon: ClipboardCheck },
   { name: 'Portfolio', href: '#portfolio', icon: Briefcase },
   { name: 'Tjänster', href: '#services', icon: Wrench },
   { name: 'Process', href: '#process', icon: Workflow },
+  { name: 'Om Mig', href: '#about', icon: User },
 ];
 
 // Sections tracked by the scroll-spy — ids must match the sections in App.tsx
-const spySectionIds = ['about', 'portfolio', 'services', 'process'];
+const spySectionIds = ['ai-koll', 'portfolio', 'services', 'process', 'about'];
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -163,13 +165,13 @@ const Navbar: React.FC = () => {
               <Code2 size={22} strokeWidth={2.25} />
             </div>
             {/* White while the nav floats over the mobile hero photo, navy once the light glass bar appears */}
-            <span className={`font-display font-bold text-lg tracking-tight transition-colors duration-300 ${isScrolled ? 'text-fg' : 'text-white lg:text-fg'}`}>
+            <span className={`whitespace-nowrap font-display font-bold text-lg tracking-tight transition-colors duration-300 ${isScrolled ? 'text-fg' : 'text-white lg:text-fg'}`}>
               Oscar Johansson
             </span>
           </a>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex space-x-6 lg:space-x-8 items-center">
+          <div className="hidden md:flex space-x-4 lg:space-x-8 items-center">
             {navLinks.map((link) => {
               const isActive = activeId === link.href.replace('#', '');
               return (
@@ -177,7 +179,7 @@ const Navbar: React.FC = () => {
                   key={link.name}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className={`text-[15px] font-medium transition-colors relative group ${
+                  className={`whitespace-nowrap text-[15px] font-medium transition-colors relative group ${
                     isScrolled
                       ? isActive ? 'text-fg' : 'text-dump hover:text-fg'
                       : isActive ? 'text-white lg:text-fg' : 'text-white/80 hover:text-white lg:text-dump lg:hover:text-fg'
@@ -195,7 +197,7 @@ const Navbar: React.FC = () => {
             <a
               href="#contact"
               onClick={(e) => handleNavClick(e, '#contact')}
-              className="knapp knapp-primar min-h-[42px] px-5 py-2"
+              className="knapp knapp-primar min-h-[42px] whitespace-nowrap px-5 py-2"
             >
               Boka samtal
             </a>

@@ -21,6 +21,7 @@ const About: React.FC = () => {
 
   return (
     <section id="about" className="yta-textur yta-spegel relative py-20 lg:py-28 scroll-mt-24 [overflow:clip] w-full px-5 sm:px-6 lg:px-8">
+      <div className="skiljelinje absolute inset-x-0 top-0" aria-hidden="true" />
       <div className="max-w-7xl mx-auto w-full relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 

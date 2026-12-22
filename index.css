@@ -450,6 +450,48 @@ p {
   transform: none;
 }
 
+/* AI-koll scene: progress fills to question 7, two options get tapped,
+   the answer types itself (components/AiKoll.tsx) */
+.koll-fyll {
+  transform-origin: left center;
+  transform: scaleX(.09);
+  transition: transform 1.4s var(--ease-mjuk) .3s;
+}
+.is-visible .koll-fyll {
+  transform: scaleX(.64);
+}
+.is-visible .koll-val {
+  animation: koll-val 9s var(--ease-mjuk) infinite;
+  animation-delay: calc(.5s + var(--i) * .7s);
+}
+@keyframes koll-val {
+  0%, 8% { border-color: rgb(var(--c-linje)); background-color: rgb(var(--c-yta-hog)); box-shadow: none; }
+  13%, 88% { border-color: rgb(var(--c-accent)); background-color: rgb(var(--c-accent) / .07); box-shadow: inset 0 0 0 1px rgb(var(--c-accent)); }
+  94%, 100% { border-color: rgb(var(--c-linje)); background-color: rgb(var(--c-yta-hog)); box-shadow: none; }
+}
+.koll-skriv {
+  display: inline-block;
+  max-width: none;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+.is-visible .koll-skriv {
+  animation: koll-skriv 9s steps(28, end) infinite;
+}
+@keyframes koll-skriv {
+  0%, 22% { max-width: 0; }
+  52%, 92% { max-width: 16em; }
+  97%, 100% { max-width: 0; }
+}
+.koll-markor {
+  animation: koll-blink 1.05s steps(1, end) infinite;
+}
+@keyframes koll-blink {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0; }
+}
+
 /* ---- Accessibility ----------------------------------------------------- */
 
 button:focus-visible,
@@ -529,6 +571,17 @@ a[href^="mailto:"]:hover {
     animation: none !important;
     opacity: 1;
     transform: none;
+  }
+  .koll-skriv,
+  .koll-markor {
+    animation: none !important;
+    max-width: none;
+  }
+  .koll-val {
+    animation: none !important;
+    border-color: rgb(var(--c-accent));
+    background-color: rgb(var(--c-accent) / .07);
+    box-shadow: inset 0 0 0 1px rgb(var(--c-accent));
   }
   .bygg-markor,
   .bygg-svep,

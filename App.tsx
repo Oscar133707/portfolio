@@ -1,6 +1,7 @@
 import React from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import AiKoll from './components/AiKoll';
 import About from './components/About';
 import Portfolio from './components/Portfolio';
 import Services from './components/Services';
@@ -14,10 +15,12 @@ const App: React.FC = () => {
       <Navbar />
       <main className="[overflow-x:clip] w-full">
         <Hero />
-        <About />
+        <AiKoll />
         <Portfolio />
         <Services />
         <Process />
+        {/* About sits right before Contact (as on excellent-timing.com) */}
+        <About />
         <Contact />
       </main>
       <Footer />

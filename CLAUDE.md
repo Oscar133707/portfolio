@@ -49,6 +49,7 @@ root/
 ├── components/
 │   ├── Navbar.tsx              # Fixed navbar with mobile menu
 │   ├── Hero.tsx                # Full-screen hero with split backgrounds
+│   ├── AiKoll.tsx              # AI-koll promo card (#ai-koll) right after the hero, links to /ai-koll/
 │   ├── About.tsx               # About section with carousel/grid
 │   ├── TaekwondoCarousel.tsx   # Embla carousel for mobile
 │   ├── Portfolio.tsx           # 95 Garage case study + project grid
@@ -68,7 +69,7 @@ root/
 │   ├── contact.ts              # Contact form → Gmail (nodemailer)
 │   └── ai-koll.ts              # AI-koll form → Gmail, plain text, replyTo = respondent
 ├── public/
-│   ├── ai-koll/index.html      # AI-koll pre-workshop form (standalone, no React; tokens copied from index.css)
+│   ├── ai-koll/index.html      # AI-koll pre-workshop form (standalone, no React; tokens copied from index.css; SV/EN switch, ?lang=en)
 │   ├── for hero/               # Hero section images
 │   └── compressed 2/           # About/portfolio images
 ├── App.tsx                     # Root component
@@ -204,7 +205,7 @@ guld: '#8F620C',          // medal gold, deepened for contrast on light — athl
 - Scroll lock is a single `document.body.style.overflow = isOpen ? 'hidden' : ''` — no `position:fixed`/`scrollTo` scroll-jacking
 - Escape key closes the drawer; click on the scrim closes it too
 - Smooth scroll to sections (preventDefault + scrollIntoView, relies on each section's `scroll-mt-*` — no hardcoded offset or setTimeout)
-- Scroll-spy via `IntersectionObserver` over `#about`, `#portfolio`, `#services`, `#process` highlights the active link in both desktop nav and the drawer
+- Scroll-spy via `IntersectionObserver` over `#ai-koll`, `#portfolio`, `#services`, `#process`, `#about` highlights the active link in both desktop nav and the drawer
 - Lucide React icons
 
 **Key Functions:**
@@ -214,6 +215,13 @@ guld: '#8F620C',          // medal gold, deepened for contrast on light — athl
 - `useEffect` - Scroll listener for navbar styling
 
 **Important:** The drawer is portalled to `<body>` specifically to escape `<nav>`'s stacking/clip context — do not move it back inside `<nav>`.
+
+### Page order (App.tsx)
+Hero → AiKoll → Portfolio → Services → Process → About → Contact. About sits right before Contact (Dec 2026, modelled on excellent-timing.com); nav links follow the same order.
+
+### AiKoll ([components/AiKoll.tsx](components/AiKoll.tsx)) and the form at /ai-koll/
+- White `.kort` card: heading, short lead (prepares the workshop — never promises results), CTA to `/ai-koll/`, and `KollScene`, a CSS micro-scene of the form itself (`koll-*` keyframes in index.css). Keep its question texts in sync with the form.
+- The form (`public/ai-koll/index.html`) is standalone HTML posting to `api/ai-koll.ts` (Gmail, plain text, replyTo = respondent). Answers are stored with the Swedish texts in `Q`; `EN` only translates what is shown, so the email to Oscar is always Swedish (plus "Språk: engelska" when filled in English). Question 7 drives the workshop — keep it. `vercel.json` has an explicit rewrite so `/ai-koll` without slash serves the form.
 
 ### Hero ([components/Hero.tsx](components/Hero.tsx))
 **Features:**
@@ -432,7 +440,7 @@ const Component: React.FC<Props> = ({ required, optional }) => {
 - ❌ **Hardcode years** - Use `new Date().getFullYear()` for dynamic dates
 - ❌ **Skip form validation** - Contact form validation is essential for quality
 - ❌ **Break mobile menu** - Recently fixed close functionality
-- ❌ **Mix languages in UI** - Swedish only for user-facing text
+- ❌ **Mix languages in UI** - Swedish only for user-facing text (exception: the /ai-koll/ form has an explicit SV/EN switch)
 - ❌ **Import images from relative paths** - Use public/ folder URLs
 
 ### ALWAYS Do These Things
