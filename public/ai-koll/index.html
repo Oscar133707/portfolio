@@ -127,7 +127,7 @@ const CONFIG = {
   api: "/api/ai-koll",     // mejlar svaren till Oscar via Gmail (api/ai-koll.ts)
   email: "kontakt@oscarjohansson.eu", // reserv om sändningen misslyckas
   whatsapp: "46768084264", // reserv: "Skicka på WhatsApp" (076-808 42 64, utan inledande 0). Tomt = knappen döljs
-  booking: "",             // länk till Oscars bokningsschema i Google Kalender, visas efter att svaren skickats. Tomt = knappen döljs
+  booking: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2C44xVu5elpR8bXYYxrg50Nh-co11Mrnyg9f9s6qcZ2RFZp2rNvVGENP8AhwuMsi82AIKQGf8E",             // länk till Oscars bokningsschema i Google Kalender, visas efter att svaren skickats. Tomt = knappen döljs
 };
 /* ===================================================================================== */
 
@@ -212,7 +212,7 @@ const UI = {
     micMiss:"Hörde inte. Försök igen, eller använd mikrofonen på tangentbordet.", micLang:"sv-SE",
     sending:"Skickar…", wait:f=>`Ett ögonblick, <b>${f}</b>`, waitSub:"Vi skickar dina svar.",
     sent:"Skickat ✓", thanks:f=>`Tack, <b>${f}</b>!`, sentSub:"Vi läser dina svar och hör av oss.", change:"← Ändra ett svar",
-    bookSub:"Vill du bestämma en tid direkt? Välj en som passar dig.", book:"Boka en tid", newTab:" (öppnas i ny flik)",
+    bookSub:"Nästa steg är ett kort videomöte på 30 minuter. Vi går igenom hur workshopen går till och vad som är bra att förbereda, och bokar in en tid för den. Välj en tid som passar dig.", book:"Boka mötet", newTab:" (öppnas i ny flik)",
     almost:"Nästan klart", failSub:wa=>`Svaren gick inte att skicka härifrån. Skicka dem ${wa?"med mejl eller WhatsApp":"med mejl"} i stället, det tar en sekund.`,
     byMail:"Skicka med mejl", byWa:"Skicka på WhatsApp", copy:"Kopiera svaren",
     noConfig:"(Mejl och WhatsApp är inte inställda än: kopiera svaren och skicka dem till oss.)",
@@ -239,7 +239,7 @@ const UI = {
     micMiss:"Didn't catch that. Try again, or use the microphone on your keyboard.", micLang:"en-US",
     sending:"Sending…", wait:f=>`One moment, <b>${f}</b>`, waitSub:"We're sending your answers.",
     sent:"Sent ✓", thanks:f=>`Thanks, <b>${f}</b>!`, sentSub:"We'll read your answers and get back to you.", change:"← Change an answer",
-    bookSub:"Want to set a time right away? Pick one that suits you.", book:"Book a time", newTab:" (opens in a new tab)",
+    bookSub:"The next step is a short 30-minute video call. We go through how the workshop works and what to prepare, and book a time for it. Pick a time that suits you.", book:"Book the call", newTab:" (opens in a new tab)",
     almost:"Almost done", failSub:wa=>`Your answers couldn't be sent from here. Send them ${wa?"by email or WhatsApp":"by email"} instead, it only takes a second.`,
     byMail:"Send by email", byWa:"Send on WhatsApp", copy:"Copy answers",
     noConfig:"(Email and WhatsApp aren't set up yet: copy your answers and send them to us.)",
